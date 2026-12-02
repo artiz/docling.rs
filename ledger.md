@@ -140,3 +140,4 @@
 #1250 | fixed | claude/issue-1250-picture-ocr-strips | 2026-11-27T14:16Z
 #1255 | claimed | claude/issue-1255-typst-boxed-unbraced | 2026-11-29T21:16Z
 #1255 | fixed | claude/issue-1255-typst-boxed-unbraced | 2026-11-29T21:55Z
+#1258 | claimed | claude/issue-1258-serve-image-placeholder | 2026-12-02T08:44Z
