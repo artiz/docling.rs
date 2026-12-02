@@ -145,3 +145,4 @@
 #1260 | claimed | claude/issue-1260-serve-cancel-on-disconnect | 2026-12-02T09:16Z
 #1258 | fixed | claude/issue-1258-serve-image-placeholder | 2026-12-02T09:33Z
 #1260 | fixed | claude/issue-1260-serve-cancel-on-disconnect | 2026-12-02T09:47Z
+#1259 | fixed | claude/issue-1259-serve-chunk-routes | 2026-12-02T10:20Z
