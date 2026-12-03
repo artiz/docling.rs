@@ -150,3 +150,4 @@
 #1267 | fixed | claude/issue-1267-serve-reject-presigned | 2026-12-03T09:30Z
 #1269 | claimed | claude/issue-1269-chunk-markdown-tables | 2026-12-03T11:17Z
 #1269 | fixed | claude/issue-1269-chunk-markdown-tables | 2026-12-03T12:18Z
+#1271 | claimed | claude/issue-1271-calamine-0.39 | 2026-12-03T13:16Z
