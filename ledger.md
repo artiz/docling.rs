@@ -154,3 +154,4 @@
 #1271 | fixed | claude/issue-1271-calamine-0.39 | 2026-12-03T14:32Z
 #1273 | claimed | claude/issues-1273-1274-tex-math | 2026-12-03T17:17Z
 #1274 | claimed | claude/issues-1273-1274-tex-math | 2026-12-03T17:17Z
+#1277 | claimed | claude/issue-1277-no-text-layer-error | 2026-12-03T17:56Z
