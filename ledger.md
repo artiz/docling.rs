@@ -148,3 +148,4 @@
 #1259 | fixed | claude/issue-1259-serve-chunk-routes | 2026-12-02T10:20Z
 #1267 | claimed | claude/issue-1267-serve-reject-presigned | 2026-12-03T09:16Z
 #1267 | fixed | claude/issue-1267-serve-reject-presigned | 2026-12-03T09:30Z
+#1269 | claimed | claude/issue-1269-chunk-markdown-tables | 2026-12-03T11:17Z
