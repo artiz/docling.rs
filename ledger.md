@@ -152,3 +152,5 @@
 #1269 | fixed | claude/issue-1269-chunk-markdown-tables | 2026-12-03T12:18Z
 #1271 | claimed | claude/issue-1271-calamine-0.39 | 2026-12-03T13:16Z
 #1271 | fixed | claude/issue-1271-calamine-0.39 | 2026-12-03T14:32Z
+#1273 | claimed | claude/issues-1273-1274-tex-math | 2026-12-03T17:17Z
+#1274 | claimed | claude/issues-1273-1274-tex-math | 2026-12-03T17:17Z
