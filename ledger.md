@@ -157,3 +157,4 @@
 #1277 | claimed | claude/issue-1277-no-text-layer-error | 2026-12-03T17:56Z
 #1273 | fixed | claude/issues-1273-1274-tex-math | 2026-12-03T18:38Z
 #1274 | fixed | claude/issues-1273-1274-tex-math | 2026-12-03T18:38Z
+#1277 | fixed | claude/issue-1277-no-text-layer-error | 2026-12-03T19:14Z
