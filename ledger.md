@@ -162,3 +162,4 @@
 #1276 | claimed | claude/issue-1276-in-memory-assets | 2026-12-03T19:16Z
 #1276 | fixed | claude/issue-1276-in-memory-assets | 2026-12-03T19:58Z
 #1275 | fixed | claude/issue-1275-md-pandoc-citations | 2026-12-03T20:17Z
+#1279 | claimed | claude/issue-1279-faux-bold-restamp | 2026-12-03T20:18Z
