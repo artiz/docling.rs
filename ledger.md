@@ -158,3 +158,5 @@
 #1273 | fixed | claude/issues-1273-1274-tex-math | 2026-12-03T18:38Z
 #1274 | fixed | claude/issues-1273-1274-tex-math | 2026-12-03T18:38Z
 #1277 | fixed | claude/issue-1277-no-text-layer-error | 2026-12-03T19:14Z
+#1275 | claimed | claude/issue-1275-md-pandoc-citations | 2026-12-03T19:16Z
+#1276 | claimed | claude/issue-1276-in-memory-assets | 2026-12-03T19:16Z
