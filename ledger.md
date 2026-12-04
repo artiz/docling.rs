@@ -167,3 +167,4 @@
 #1280 | claimed | claude/issue-1280-json-docling-prov-refs | 2026-12-04T01:16Z
 #1280 | fixed | claude/issue-1280-json-docling-prov-refs | 2026-12-04T02:00Z
 #1286 | claimed | claude/issue-1286-doclang-0.10 | 2026-12-04T19:17Z
+#1286 | fixed | claude/issue-1286-doclang-0.10 (K1 only; K2–K4 build on it) | 2026-12-04T19:59Z
