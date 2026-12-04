@@ -171,3 +171,4 @@
 #1287 | claimed | claude/issue-1287-doclang-webvtt-sync | 2026-12-04T21:16Z
 #1287 | fixed | claude/issue-1287-doclang-webvtt-sync (K8+K9; K7 writer left for a follow-up) | 2026-12-04T22:10Z
 #1288 | claimed | claude/issue-1288-code-fence-language | 2026-12-04T22:10Z
+#1288 | fixed | claude/issue-1288-code-fence-language (K6 only; K5 lists + groundtruth refresh left — moves PDF baselines) | 2026-12-04T22:44Z
