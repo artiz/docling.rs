@@ -166,3 +166,4 @@
 #1279 | fixed | claude/issue-1279-faux-bold-restamp | 2026-12-03T21:07Z
 #1280 | claimed | claude/issue-1280-json-docling-prov-refs | 2026-12-04T01:16Z
 #1280 | fixed | claude/issue-1280-json-docling-prov-refs | 2026-12-04T02:00Z
+#1286 | claimed | claude/issue-1286-doclang-0.10 | 2026-12-04T19:17Z
