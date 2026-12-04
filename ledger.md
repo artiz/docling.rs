@@ -170,3 +170,4 @@
 #1286 | fixed | claude/issue-1286-doclang-0.10 (K1 only; K2–K4 build on it) | 2026-12-04T19:59Z
 #1287 | claimed | claude/issue-1287-doclang-webvtt-sync | 2026-12-04T21:16Z
 #1287 | fixed | claude/issue-1287-doclang-webvtt-sync (K8+K9; K7 writer left for a follow-up) | 2026-12-04T22:10Z
+#1288 | claimed | claude/issue-1288-code-fence-language | 2026-12-04T22:10Z
