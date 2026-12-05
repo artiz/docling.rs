@@ -235,3 +235,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1304 | partial | S1-S4 merged; left: optional /v1/capabilities | 2026-12-05T11:30Z
 #1300 | claimed | claude/issue-1300-html-math-figcaption-dl (M2 rest: data-math-tex, list-item figcaption, dl-in-dt) | 2026-12-05T11:30Z
 #1286 | claimed | claude/issue-1286-k4-slide-media (K4 part 1 pushed: PPTX/ODP media tracks; part 2 open: convert_media / keep_media / keep_source / docling#5566) | 2026-12-05T11:52Z
+#1300 | fixed | claude/issue-1300-html-math-figcaption-dl (M2 rest: data-math-tex, list-item figcaption, dl-in-dt — all of M1+M2 now done) | 2026-12-05T12:13Z
+#1301 | partial | PR #1323 open; left: formulas (unblocked: #1300 data-math-tex on claude/issue-1300-html-math-figcaption-dl) | 2026-12-05T12:13Z
