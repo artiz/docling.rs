@@ -175,3 +175,4 @@
 #1289 | claimed | claude/issue-1289-html-chunker-sync | 2026-12-04T23:16Z
 #1289 | fixed | claude/issue-1289-html-chunker-sync (K10+K11+K12; optional DOCLING_ARTIFACTS_PATH tokenizer lookup left) | 2026-12-05T00:04Z
 #1290 | claimed | claude/issue-1290-pdf-groundtruth-727 | 2026-12-05T00:04Z
+#1290 | fixed | claude/issue-1290-pdf-groundtruth-727 | 2026-12-05T00:11Z
