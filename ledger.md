@@ -179,3 +179,4 @@
 #1291 | claimed | claude/issue-1291-pdf-repainted-glyph | 2026-12-05T00:15Z
 #1291 | fixed | claude/issue-1291-pdf-repainted-glyph (P2 only; P3 7.28 overprint dedup left — after #1290 lands) | 2026-12-05T00:57Z
 #1292 | claimed | claude/issue-1292-pdf-small-fixes | 2026-12-05T01:16Z
+#1292 | fixed | claude/issue-1292-pdf-small-fixes (P4+P5+P6 hyphen/merge-chain/NFC/tesseract-dpi; P6 wordless-tables and P8 GBK-EUC-H left — need ML snapshots / a real-world file) | 2026-12-05T02:33Z
