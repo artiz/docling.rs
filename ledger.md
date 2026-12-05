@@ -178,3 +178,4 @@
 #1290 | fixed | claude/issue-1290-pdf-groundtruth-727 | 2026-12-05T00:11Z
 #1291 | claimed | claude/issue-1291-pdf-repainted-glyph | 2026-12-05T00:15Z
 #1291 | fixed | claude/issue-1291-pdf-repainted-glyph (P2 only; P3 7.28 overprint dedup left — after #1290 lands) | 2026-12-05T00:57Z
+#1292 | claimed | claude/issue-1292-pdf-small-fixes | 2026-12-05T01:16Z
