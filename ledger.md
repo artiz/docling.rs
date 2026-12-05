@@ -173,3 +173,4 @@
 #1288 | claimed | claude/issue-1288-code-fence-language | 2026-12-04T22:10Z
 #1288 | fixed | claude/issue-1288-code-fence-language (K6 only; K5 lists + groundtruth refresh left — moves PDF baselines) | 2026-12-04T22:44Z
 #1289 | claimed | claude/issue-1289-html-chunker-sync | 2026-12-04T23:16Z
+#1289 | fixed | claude/issue-1289-html-chunker-sync (K10+K11+K12; optional DOCLING_ARTIFACTS_PATH tokenizer lookup left) | 2026-12-05T00:04Z
