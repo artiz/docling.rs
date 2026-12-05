@@ -242,3 +242,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1287 | fixed | claude/issue-1287-k7-doclang-writer (K7 — last open item; Closes #1287) | 2026-12-05T14:49Z
 #1303 | claimed | claude/issue-1303-asciidoc-wrapped-table-lines (M7 rest: AsciiDoc wrapped table lines, docling#5518) | 2026-12-05T14:50Z
 #1288 | claimed | claude/issue-1288-k5-list-items (K5: list item block children, orphan sub-lists, HTML invisible wrapper lists, JATS footnote groups, 2.156 groundtruth) | 2026-12-05T15:17Z
+#1303 | fixed | claude/issue-1303-asciidoc-wrapped-table-lines (M7 rest: AsciiDoc wrapped table lines — last open item; Closes #1303) | 2026-12-05T15:21Z
