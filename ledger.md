@@ -195,3 +195,4 @@
 #1299 | fixed | claude/issue-1299-email-flowed-msg | 2026-12-05T06:01Z
 #1300 | claimed | claude/issue-1300-md-html-input | 2026-12-05T06:01Z
 #1302 | claimed | claude/issue-1302-ixbrl-uspto | 2026-12-05T07:17Z
+#1300 | fixed | claude/issue-1300-md-html-input (M1 + M2 details-in-cell; M2 data-math-tex / list-item figcaption / dl-in-dt left) | 2026-12-05T07:24Z
