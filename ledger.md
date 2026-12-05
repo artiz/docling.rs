@@ -248,3 +248,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1288 | fixed | claude/issue-1288-k5-list-items (K5: #830/#883 list layout, HTML invisible wrapper lists, JATS footnote groups, 2.156 groundtruth; left: table inside <li> at the content column, docx_checkboxes ☒/☐ cell text cause, escaped_characters/md_deepseek/pdf newspaper-00 mirror) | 2026-12-05T17:01Z
 #1291 | claimed | claude/issue-1291-overprint-dedup (P3: docling-parse 7.28 overprint passes) | 2026-12-05T18:03Z
 #1291 | fixed | claude/issue-1291-overprint-dedup (P3 — last open item; 7.28 overprint passes + #499 repaint pass, docling#5558 groundtruth mirrored; Closes #1291) | 2026-12-05T18:03Z
+#1293 | skipped | deferred tracking ticket: docling-parse#501/#493 unreleased (PyPI latest 7.28.0); re-take when a release ships | 2026-12-05T19:16Z
