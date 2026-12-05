@@ -190,3 +190,4 @@
 #1295 | fixed | claude/issue-1295-docx-headings | 2026-12-05T03:53Z
 #1297 | fixed | claude/issue-1297-input-hardening | 2026-12-05T04:23Z
 #1298 | claimed | claude/issue-1298-odt-hidden-text | 2026-12-05T04:23Z
+#1298 | fixed | claude/issue-1298-odt-hidden-text (styles.xml header/footer pass left) | 2026-12-05T04:41Z
