@@ -204,3 +204,4 @@
 #1301 | claimed | claude/issue-1301-mediawiki | 2026-12-05T09:16Z
 #1286 | claimed | claude/issue-1286-k2-tracks (K2: TrackItem, schema 1.12) | 2026-12-05T10:28Z
 #1301 | fixed | claude/issue-1301-mediawiki (formulas wait on the HTML data-math-tex item of #1300) | 2026-12-05T10:45Z
+#1286 | fixed | claude/issue-1286-k2-tracks (K2; K3 claude/issue-1286-k3-doclang-track next, K4 after) | 2026-12-05T10:57Z
