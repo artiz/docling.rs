@@ -185,3 +185,4 @@
 #1294 | fixed | claude/issue-1294-granite-docling-v2 | 2026-12-05T03:10Z
 #1295 | claimed | claude/issue-1295-docx-headings | 2026-12-05T03:10Z
 #1296 | claimed | claude/issue-1296-charts-numfmt-iwork | 2026-12-05T03:16Z
+#1296 | fixed | claude/issue-1296-charts-numfmt-iwork | 2026-12-05T03:48Z
