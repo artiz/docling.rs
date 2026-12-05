@@ -188,3 +188,4 @@
 #1296 | fixed | claude/issue-1296-charts-numfmt-iwork | 2026-12-05T03:48Z
 #1297 | claimed | claude/issue-1297-input-hardening | 2026-12-05T03:49Z
 #1295 | fixed | claude/issue-1295-docx-headings | 2026-12-05T03:53Z
+#1297 | fixed | claude/issue-1297-input-hardening | 2026-12-05T04:23Z
