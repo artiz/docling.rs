@@ -245,3 +245,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1303 | fixed | claude/issue-1303-asciidoc-wrapped-table-lines (M7 rest: AsciiDoc wrapped table lines — last open item; Closes #1303) | 2026-12-05T15:21Z
 #1330 | claimed | claude/issue-1330-geometric-tables (opt-in geometric_tables) | 2026-12-05T16:08Z
 #1330 | fixed | claude/issue-1330-geometric-tables (geometric_tables on every surface; Closes #1330) | 2026-12-05T16:08Z
+#1288 | fixed | claude/issue-1288-k5-list-items (K5: #830/#883 list layout, HTML invisible wrapper lists, JATS footnote groups, 2.156 groundtruth; left: table inside <li> at the content column, docx_checkboxes ☒/☐ cell text cause, escaped_characters/md_deepseek/pdf newspaper-00 mirror) | 2026-12-05T17:01Z
