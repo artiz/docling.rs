@@ -1,3 +1,22 @@
+# Issue ledger
+
+Format: `#<n> | <status> | <branch or reason> | <UTC timestamp>` — one line per
+event, appended; the **last** line for an issue is its state.
+
+Statuses: `claimed` (in progress; stale after 4 h) · `partial` (one slice shipped,
+the issue still has open parts — the reason column lists them as `left: …`) ·
+`fixed` (every part done) · `not-a-bug` · `duplicate` · `needs-info` · `skipped`.
+
+Gradual implementation: an issue whose last line is `partial` is **still
+eligible** — a run claims it again for one of the `left:` parts (claim line names
+the part, branch `claude/issue-<n>-<part>`), and closes it out with `fixed` only
+when nothing is left. Leftovers that wait on something (an unreleased upstream,
+another branch landing) are written `left (blocked: …): …` and skipped until
+unblocked. A `fixed` line carrying "… left" from before this header counts as
+`partial`.
+
+## Entries
+
 #915 | fixed | claude/issue-915-ocr-cell-confidence | 2026-10-28T23:00Z
 #916 | fixed | claude/issue-916-render-omissions | 2026-10-29T06:00Z
 #917 | fixed | claude/issue-917-render-feature | 2026-10-29T06:00Z
@@ -206,3 +225,12 @@
 #1301 | fixed | claude/issue-1301-mediawiki (formulas wait on the HTML data-math-tex item of #1300) | 2026-12-05T10:45Z
 #1286 | fixed | claude/issue-1286-k2-tracks (K2; K3 claude/issue-1286-k3-doclang-track next, K4 after) | 2026-12-05T10:57Z
 #1286 | fixed | claude/issue-1286-k3-doclang-track (K3, on top of K2; K4 claude/issue-1286-k4-slide-media next) | 2026-12-05T11:33Z
+#1287 | partial | K8+K9 merged; left: K7 WebVTT/DocLang writer | 2026-12-05T11:30Z
+#1288 | partial | K6 merged; left: K5 list items + docling 2.156 groundtruth refresh (moves PDF baselines) | 2026-12-05T11:30Z
+#1291 | partial | P2 merged; left: P3 docling-parse 7.28 overprint dedup | 2026-12-05T11:30Z
+#1292 | partial | P4-P6 merged; left: P6 wordless tables (ML snapshots), P8 GBK-EUC-H (blocked: needs a real-world file) | 2026-12-05T11:30Z
+#1300 | partial | M1 + M2 details-in-cell merged; left: M2 data-math-tex, list-item figcaption, dl-in-dt | 2026-12-05T11:30Z
+#1301 | partial | PR #1323 open; left (blocked: #1300 data-math-tex): formulas | 2026-12-05T11:30Z
+#1303 | partial | M5+M7 merged; left: AsciiDoc wrapped table lines (docling#5518) | 2026-12-05T11:30Z
+#1304 | partial | S1-S4 merged; left: optional /v1/capabilities | 2026-12-05T11:30Z
+#1300 | claimed | claude/issue-1300-html-math-figcaption-dl (M2 rest: data-math-tex, list-item figcaption, dl-in-dt) | 2026-12-05T11:30Z
