@@ -182,3 +182,4 @@
 #1292 | fixed | claude/issue-1292-pdf-small-fixes (P4+P5+P6 hyphen/merge-chain/NFC/tesseract-dpi; P6 wordless-tables and P8 GBK-EUC-H left — need ML snapshots / a real-world file) | 2026-12-05T02:33Z
 #1293 | skipped | deferred tracking ticket: docling-parse#501/#493 unreleased upstream | 2026-12-05T02:33Z
 #1294 | claimed | claude/issue-1294-granite-docling-v2 | 2026-12-05T02:33Z
+#1294 | fixed | claude/issue-1294-granite-docling-v2 | 2026-12-05T03:10Z
