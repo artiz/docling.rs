@@ -199,3 +199,4 @@
 #1303 | claimed | claude/issue-1303-latex-tables-small-fixes | 2026-12-05T07:25Z
 #1304 | claimed | claude/issue-1304-serve-sync | 2026-12-05T08:19Z
 #1303 | fixed | claude/issue-1303-latex-tables-small-fixes (M5 + M7 except AsciiDoc wrapped table lines docling#5518) | 2026-12-05T08:25Z
+#1302 | fixed | claude/issue-1302-ixbrl-uspto (M4+M6; /v1/capabilities n/a) | 2026-12-05T08:35Z
