@@ -197,3 +197,4 @@
 #1302 | claimed | claude/issue-1302-ixbrl-uspto | 2026-12-05T07:17Z
 #1300 | fixed | claude/issue-1300-md-html-input (M1 + M2 details-in-cell; M2 data-math-tex / list-item figcaption / dl-in-dt left) | 2026-12-05T07:24Z
 #1303 | claimed | claude/issue-1303-latex-tables-small-fixes | 2026-12-05T07:25Z
+#1304 | claimed | claude/issue-1304-serve-sync | 2026-12-05T08:19Z
