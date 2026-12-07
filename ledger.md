@@ -252,3 +252,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1293 | skipped | still deferred: docling-parse 7.28.0 is the latest release, #501/#493 unreleased | 2026-12-05T20:04Z
 #1305 | claimed | claude/issue-1305-stale-divergence-docs | 2026-12-05T20:04Z
 #1305 | fixed | claude/issue-1305-stale-divergence-docs (5 doc items; Closes #1305) | 2026-12-05T20:04Z
+#1342 | claimed | claude/issue-1342-serializer-stack | 2026-12-07T17:16Z
