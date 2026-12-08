@@ -254,3 +254,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1305 | fixed | claude/issue-1305-stale-divergence-docs (5 doc items; Closes #1305) | 2026-12-05T20:04Z
 #1342 | claimed | claude/issue-1342-serializer-stack | 2026-12-07T17:16Z
 #1342 | fixed | claude/issue-1342-serializer-stack (depth-sized stack; Closes #1342) | 2026-12-07T18:04Z
+#1344 | claimed | claude/issue-1344-md-display-math-after-paragraph | 2026-12-08T09:16Z
