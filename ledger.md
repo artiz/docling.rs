@@ -258,3 +258,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1345 | claimed | claude/issue-1345-typst-boxed-delimiters | 2026-12-08T09:58Z
 #1344 | fixed | claude/issue-1344-md-display-math-after-paragraph (paragraph cut around own-line display math; Closes #1344) | 2026-12-08T10:17Z
 #1345 | fixed | claude/issue-1345-typst-boxed-delimiters (#box around nested equation + lr() for balanced plain pairs; Closes #1345) | 2026-12-08T10:47Z
+#1346 | claimed | claude/issue-1346-md-inline-images | 2026-12-08T11:16Z
