@@ -255,3 +255,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1342 | claimed | claude/issue-1342-serializer-stack | 2026-12-07T17:16Z
 #1342 | fixed | claude/issue-1342-serializer-stack (depth-sized stack; Closes #1342) | 2026-12-07T18:04Z
 #1344 | claimed | claude/issue-1344-md-display-math-after-paragraph | 2026-12-08T09:16Z
+#1345 | claimed | claude/issue-1345-typst-boxed-delimiters | 2026-12-08T09:58Z
