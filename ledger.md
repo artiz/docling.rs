@@ -264,3 +264,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1346 | fixed | claude/issue-1346-md-inline-images (inline → picture after paragraph, table cell → rich cell; Closes #1346) | 2026-12-08T12:11Z
 #1347 | fixed | claude/issues-1347-1348-doc-runs-hidden (inline groups with formatting/hyperlink in JSON; Closes #1347) | 2026-12-08T12:36Z
 #1348 | fixed | claude/issues-1347-1348-doc-runs-hidden (sprmCFVanish run/char-style/para-style; Closes #1348) | 2026-12-08T12:36Z
+#1353 | claimed | claude/issue-1353-vlm-doclang-prov | 2026-12-09T05:16Z
