@@ -266,3 +266,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1348 | fixed | claude/issues-1347-1348-doc-runs-hidden (sprmCFVanish run/char-style/para-style; Closes #1348) | 2026-12-08T12:36Z
 #1353 | claimed | claude/issue-1353-vlm-doclang-prov | 2026-12-09T05:16Z
 #1353 | fixed | claude/issue-1353-vlm-doclang-prov (per-page DocLang item trees concatenated, boxes scaled to the page; Closes #1353) | 2026-12-09T05:29Z
+#1293 | skipped | waiting for docling to adopt docling-parse 7.29.0 (released 2026-12-08; docling uv.lock + groundtruth still 7.28). 7.29 vs 7.28 on our corpus: 3 lines from #501 (redp p5 heading split by occlusion), 112 from RTL #503/#494 | 2026-12-09T06:48Z
