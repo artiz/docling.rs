@@ -268,3 +268,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1353 | fixed | claude/issue-1353-vlm-doclang-prov (per-page DocLang item trees concatenated, boxes scaled to the page; Closes #1353) | 2026-12-09T05:29Z
 #1293 | skipped | waiting for docling to adopt docling-parse 7.29.0 (released 2026-12-08; docling uv.lock + groundtruth still 7.28). 7.29 vs 7.28 on our corpus: 3 lines from #501 (redp p5 heading split by occlusion), 112 from RTL #503/#494 | 2026-12-09T06:48Z
 #1355 | claimed | claude/issue-1355-chunker-tokenizer-cache | 2026-12-10T08:55Z
+#1355 | fixed | claude/issue-1355-chunker-tokenizer-cache (process-wide tokenizer.json cache keyed by path/len/mtime; Closes #1355) | 2026-12-10T09:33Z
