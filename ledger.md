@@ -271,3 +271,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1355 | fixed | claude/issue-1355-chunker-tokenizer-cache (process-wide tokenizer.json cache keyed by path/len/mtime; Closes #1355) | 2026-12-10T09:33Z
 #1359 | claimed | claude/issue-1359-rag-config-events (RAG phase 1 of #1358) | 2026-12-11T16:30Z
 #1359 | fixed | claude/issue-1359-rag-config-events (settings+secrets, collections/watcher, WS events, webhooks; Closes #1359) | 2026-12-11T16:30Z
+#1360 | claimed | claude/issue-1360-rag-stores (RAG phase 2 of #1358, stacked on #1359's branch) | 2026-12-11T21:58Z
+#1360 | fixed | claude/issue-1360-rag-stores (DocStore/VectorIndex split; sqlite-vec/pgvector/Atlas/Pinecone; MongoDB docs; OpenAI-compatible embeddings; DB keyword search; parallel sync; 100k scale numbers; Closes #1360) | 2026-12-11T21:58Z
