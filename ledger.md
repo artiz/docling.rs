@@ -273,3 +273,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1359 | fixed | claude/issue-1359-rag-config-events (settings+secrets, collections/watcher, WS events, webhooks; Closes #1359) | 2026-12-11T16:30Z
 #1360 | claimed | claude/issue-1360-rag-stores (RAG phase 2 of #1358, stacked on #1359's branch) | 2026-12-11T21:58Z
 #1360 | fixed | claude/issue-1360-rag-stores (DocStore/VectorIndex split; sqlite-vec/pgvector/Atlas/Pinecone; MongoDB docs; OpenAI-compatible embeddings; DB keyword search; parallel sync; 100k scale numbers; Closes #1360) | 2026-12-11T21:58Z
+#1361 | claimed | claude/issue-1361-rag-gdrive (RAG phase 3 of #1358) | 2026-12-11T23:19Z
+#1361 | fixed | claude/issue-1361-rag-gdrive (Drive connections: OAuth+PKCE / service account; folder picker; changes.list watcher; exports; throttling; revoked-grant state; Closes #1361) | 2026-12-11T23:19Z
