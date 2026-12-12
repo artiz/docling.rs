@@ -279,3 +279,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1363 | fixed | claude/issue-1362-1363-rag-ui-docker (rag/rag-cuda Docker targets, docker-publish jobs, compose local/sqlite/cloud, .env.example, docs; Closes #1363) | 2026-12-12T11:39Z
 #1370 | claimed | claude/issue-1370-table-as-picture | 2026-12-12T19:16Z
 #1371 | claimed | claude/issue-1371-keep-table-regions | 2026-12-12T20:10Z
+#1370 | fixed | claude/issue-1370-table-as-picture (int8 layout buries spreadsheet figures in pictures → per-page fp32 retry when numeric cells sit in table-like pictures; attachment not downloadable, verified on synthetic repro; Closes #1370) | 2026-12-12T20:32Z
