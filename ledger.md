@@ -275,3 +275,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1360 | fixed | claude/issue-1360-rag-stores (DocStore/VectorIndex split; sqlite-vec/pgvector/Atlas/Pinecone; MongoDB docs; OpenAI-compatible embeddings; DB keyword search; parallel sync; 100k scale numbers; Closes #1360) | 2026-12-11T21:58Z
 #1361 | claimed | claude/issue-1361-rag-gdrive (RAG phase 3 of #1358) | 2026-12-11T23:19Z
 #1361 | fixed | claude/issue-1361-rag-gdrive (Drive connections: OAuth+PKCE / service account; folder picker; changes.list watcher; exports; throttling; revoked-grant state; Closes #1361) | 2026-12-11T23:19Z
+#1362 | fixed | claude/issue-1362-1363-rag-ui-docker (web app: Vite/Preact single file embedded; store.* settings move the index; settings test; chat + rerank; doc filters; Closes #1362) | 2026-12-12T11:39Z
+#1363 | fixed | claude/issue-1362-1363-rag-ui-docker (rag/rag-cuda Docker targets, docker-publish jobs, compose local/sqlite/cloud, .env.example, docs; Closes #1363) | 2026-12-12T11:39Z
