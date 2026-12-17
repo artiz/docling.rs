@@ -282,3 +282,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1370 | fixed | claude/issue-1370-table-as-picture (int8 layout buries spreadsheet figures in pictures → per-page fp32 retry when numeric cells sit in table-like pictures; attachment not downloadable, verified on synthetic repro; Closes #1370) | 2026-12-12T20:32Z
 #1371 | fixed | claude/issue-1371-keep-table-regions (opt-in keep_table_regions: tables-off regions as empty TableItems beside unchanged text; all surfaces; Closes #1371) | 2026-12-12T21:34Z
 #1380 | claimed | claude/issue-1380-odf-chart-title (note: reporter says they have a fix + PR coming) | 2026-12-17T10:27Z
+#1380 | duplicate | fixed by the reporter in upstream PR #1381; local work dropped, nothing pushed | 2026-12-17T10:31Z
