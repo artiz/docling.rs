@@ -285,3 +285,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1380 | duplicate | fixed by the reporter in upstream PR #1381; local work dropped, nothing pushed | 2026-12-17T10:31Z
 #1386 | claimed | claude/issue-1386-odf-math | 2026-12-17T15:16Z
 #1388 | claimed | claude/issue-1388-pdf-links | 2026-12-17T15:45Z
+#1386 | fixed | claude/issue-1386-odf-math (MathML→LaTeX mathml.rs; ODT/ODP formula objects as $…$ / formula items; Closes #1386) | 2026-12-17T16:18Z
