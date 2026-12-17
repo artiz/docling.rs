@@ -283,3 +283,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1371 | fixed | claude/issue-1371-keep-table-regions (opt-in keep_table_regions: tables-off regions as empty TableItems beside unchanged text; all surfaces; Closes #1371) | 2026-12-12T21:34Z
 #1380 | claimed | claude/issue-1380-odf-chart-title (note: reporter says they have a fix + PR coming) | 2026-12-17T10:27Z
 #1380 | duplicate | fixed by the reporter in upstream PR #1381; local work dropped, nothing pushed | 2026-12-17T10:31Z
+#1386 | claimed | claude/issue-1386-odf-math | 2026-12-17T15:16Z
