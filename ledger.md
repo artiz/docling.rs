@@ -289,3 +289,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1388 | fixed | claude/issue-1388-pdf-links (_match_hyperlink on paragraphs/list items/captions, not footnotes only; elsevier-00 234→126; headings/page furniture not linked yet; Closes #1388) | 2026-12-17T17:15Z
 #1397 | claimed | claude/issue-1397-pdf-heading-links | 2026-12-18T12:50Z
 #1397 | fixed | claude/issue-1397-pdf-heading-links (heading _match_hyperlink: LabeledText with level, ## [text](uri), JSON section_header+hyperlink; GovAI gap = int8 layout keeps multi-line footnotes whole, --strict keeps 124/126 URLs; Closes #1397) | 2026-12-18T14:18Z
+#1400 | claimed | claude/issue-1400-chunker-refmapper | 2026-12-19T01:16Z
