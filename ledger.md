@@ -290,3 +290,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1397 | claimed | claude/issue-1397-pdf-heading-links | 2026-12-18T12:50Z
 #1397 | fixed | claude/issue-1397-pdf-heading-links (heading _match_hyperlink: LabeledText with level, ## [text](uri), JSON section_header+hyperlink; GovAI gap = int8 layout keeps multi-line footnotes whole, --strict keeps 124/126 URLs; Closes #1397) | 2026-12-18T14:18Z
 #1400 | claimed | claude/issue-1400-chunker-refmapper | 2026-12-19T01:16Z
+#1400 | fixed | claude/issue-1400-chunker-refmapper (own refs without an item tree + split piece to its own item before far containment; corpus empty-doc_items chunks 577→167; Closes #1400) | 2026-12-19T02:23Z
