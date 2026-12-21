@@ -293,3 +293,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1400 | fixed | claude/issue-1400-chunker-refmapper (own refs without an item tree + split piece to its own item before far containment; corpus empty-doc_items chunks 577→167; Closes #1400) | 2026-12-19T02:23Z
 #1410 | claimed | claude/issue-1410-force-ocr-pages | 2026-12-21T11:16Z
 #1411 | claimed | claude/issue-1411-smartart-text | 2026-12-21T11:43Z
+#1415 | claimed | claude/issue-1415-cuda-fp16-encoder | 2026-12-21T17:16Z
