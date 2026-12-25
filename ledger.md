@@ -303,3 +303,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1432 | claimed | claude/issue-1432-retry-parse-errors | 2026-12-25T19:16Z
 #1433 | fixed | claude/issue-1433-convert-panic (catch_unwind at convert → ConversionError::Panic + document_completed(failure); py poisoned-lock recovery + worker panic message; Ctrl-C cancel NOT done — continue when the converter gets a cancel token; commit says Refs #1433) | 2026-12-25T19:36Z
 #1434 | claimed | claude/issue-1434-options-apply-guard | 2026-12-25T19:49Z
+#1432 | fixed | claude/issue-1432-retry-parse-errors (retry as content only for parse-class errors; ConvertedAsContent notice on the result, CLI/MCP print it; converter warnings via docling_core::warning! sink; Closes #1432) | 2026-12-25T20:04Z
