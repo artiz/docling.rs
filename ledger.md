@@ -307,3 +307,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1437 | skipped | maintainer decision: the issue asks to batch #[non_exhaustive] into a deliberate major + a versioning-policy statement (docs) | 2026-12-25T20:55Z
 #1440 | skipped | tracking issue without a reproducer ("worth a fixture each when someone reports a file") | 2026-12-25T20:55Z
 #1439 | claimed | claude/issue-1439-docker-non-root | 2026-12-25T20:55Z
+#1439 | fixed | claude/issue-1439-docker-non-root (USER docling uid 10001 in every final target + root/examples Dockerfiles; graph cache /var/cache/docling-rs/graphs 1777; rag /data chowned; docs --user; mcp pin + digest pinning not done; Closes #1439) | 2026-12-25T20:57Z
