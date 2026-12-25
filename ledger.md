@@ -308,3 +308,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1440 | skipped | tracking issue without a reproducer ("worth a fixture each when someone reports a file") | 2026-12-25T20:55Z
 #1439 | claimed | claude/issue-1439-docker-non-root | 2026-12-25T20:55Z
 #1439 | fixed | claude/issue-1439-docker-non-root (USER docling uid 10001 in every final target + root/examples Dockerfiles; graph cache /var/cache/docling-rs/graphs 1777; rag /data chowned; docs --user; mcp pin + digest pinning not done; Closes #1439) | 2026-12-25T20:57Z
+#1434 | fixed | claude/issue-1434-options-apply-guard (every_option_reaches_the_converter guard w/ NOT_APPLIED list; DocumentConverter::pdf_pipeline shared by convert + PDF stream, StreamSettings -4 fields; Closes #1434) | 2026-12-25T21:15Z
