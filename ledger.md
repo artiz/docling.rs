@@ -302,3 +302,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1431 | fixed | claude/issue-1431-tableformer-load-errors (load errors warned once; NoticeKind::ModelUnavailable → model/table_structure ErrorItem + partial_success on every path; ModelEntry.load_error in /v1/config; Closes #1431) | 2026-12-25T18:47Z
 #1432 | claimed | claude/issue-1432-retry-parse-errors | 2026-12-25T19:16Z
 #1433 | fixed | claude/issue-1433-convert-panic (catch_unwind at convert → ConversionError::Panic + document_completed(failure); py poisoned-lock recovery + worker panic message; Ctrl-C cancel NOT done — continue when the converter gets a cancel token; commit says Refs #1433) | 2026-12-25T19:36Z
+#1434 | claimed | claude/issue-1434-options-apply-guard | 2026-12-25T19:49Z
