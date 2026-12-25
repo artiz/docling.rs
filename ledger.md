@@ -298,3 +298,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1430 | claimed | claude/issue-1430-warm-pipeline | 2026-12-25T17:50Z
 #1431 | claimed | claude/issue-1431-tableformer-load-errors | 2026-12-25T18:11Z
 #1433 | claimed | claude/issue-1433-convert-panic | 2026-12-25T18:22Z
+#1430 | fixed | claude/issue-1430-warm-pipeline (stream leases the converter's pipeline; per-converter lazy pipeline cache + reuse_pipeline(false); C ABI docling_pipeline_new/convert_on_pipeline/free; Kotlin wrapper not yet; Closes #1430) | 2026-12-25T18:31Z
