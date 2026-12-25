@@ -295,3 +295,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1411 | claimed | claude/issue-1411-smartart-text | 2026-12-21T11:43Z
 #1415 | claimed | claude/issue-1415-cuda-fp16-encoder | 2026-12-21T17:16Z
 #1415 | skipped | assigned meanwhile (to artiz); fix pushed on claude/issue-1415-cuda-fp16-encoder (fp32 preference falls back to encoder_fp16.onnx; Closes #1415) | 2026-12-21T17:56Z
+#1430 | claimed | claude/issue-1430-warm-pipeline | 2026-12-25T17:50Z
