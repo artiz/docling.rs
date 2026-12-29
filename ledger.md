@@ -336,3 +336,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1597 | fixed | claude/issues-1550-1597-pptx-runs-rels-entities (parse_rels unescapes attribute values; Closes #1597) | 2026-12-29T17:16Z
 #1551 | fixed | claude/issue-1551-image-type-from-content (picture_image mimetype from decoded format, extension fallback; referenced export writes .jpg; Closes #1551) | 2026-12-29T18:11Z
 #1554 | claimed | claude/issue-1554-rtf-xls-comments | 2026-12-29T18:24Z
+#1552 | fixed | claude/issues-1552-1615-rtf-field-links (HYPERLINK instruction control symbols read as characters + field-string unescape; scheme-less path written with /; synthetic repros, attachments 403; Closes #1552) | 2026-12-29T18:48Z
+#1615 | fixed | claude/issues-1552-1615-rtf-field-links (field result edge spaces read off its source, written outside the link once; also fixes SeeISO join in docx_rich_tables_01.rtf; Closes #1615) | 2026-12-29T18:48Z
