@@ -363,3 +363,6 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1603 | fixed | claude/issues-1584-1599-1603-ods-sheets (repeat-budget cuts + MAX_TABLE_CELLS column cuts → page_incomplete notices; synthetic repros, attachments 403; Closes #1603) | 2026-12-29T22:51Z
 #1586 | claimed | claude/issue-1586-jats-nested-table | 2026-12-29T22:56Z
 #1587 | claimed | claude/issue-1587-xls-tolerant-cfb | 2026-12-29T23:17Z
+#1591 | claimed | claude/issues-1591-1592-1593-xlsx-notices-links | 2026-12-29T23:32Z
+#1592 | claimed | claude/issues-1591-1592-1593-xlsx-notices-links | 2026-12-29T23:32Z
+#1593 | claimed | claude/issues-1591-1592-1593-xlsx-notices-links | 2026-12-29T23:32Z
