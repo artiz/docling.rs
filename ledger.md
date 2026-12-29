@@ -318,3 +318,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1549 | claimed | claude/issues-1541-1547-1549-xlsx-sheets | 2026-12-29T15:16Z
 #1542 | claimed | claude/issues-1542-1545-doc-eq-textboxes | 2026-12-29T15:18Z
 #1545 | claimed | claude/issues-1542-1545-doc-eq-textboxes | 2026-12-29T15:18Z
+#1540 | fixed | claude/issues-1540-1605-rtf-picture-data (hex digits read at the \pict group's depth only — \picprop/\blipuid no longer prefix bytes; Closes #1540) | 2026-12-29T15:37Z
+#1605 | fixed | claude/issues-1540-1605-rtf-picture-data (\binN bytes taken as picture data and stepped over by every brace scanner; attachments not downloadable, synthetic repros; Closes #1605) | 2026-12-29T15:37Z
