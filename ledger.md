@@ -325,3 +325,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1543 | claimed | claude/issue-1543-rtf-uc-fallback-newline | 2026-12-29T16:06Z
 #1550 | claimed | claude/issues-1550-1597-pptx-runs-rels-entities | 2026-12-29T16:11Z
 #1597 | claimed | claude/issues-1550-1597-pptx-runs-rels-entities | 2026-12-29T16:11Z
+#1543 | fixed | claude/issue-1543-rtf-uc-fallback-newline (line break not counted in \uc fallback skip, text + math; PPT/RTF surrogate parts already fixed on master by #1561; Closes #1543) | 2026-12-29T16:17Z
