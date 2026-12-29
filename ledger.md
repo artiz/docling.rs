@@ -351,3 +351,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1583 | claimed | claude/issues-1583-1588-mathml-latex | 2026-12-29T20:27Z
 #1588 | claimed | claude/issues-1583-1588-mathml-latex | 2026-12-29T20:27Z
 #1578 | fixed | claude/issue-1578-typst-latex-merged-cells (Typst places Table::derive_cells when only the structure overlay has spans; LaTeX NOT changed — docling-core parity, maintainer decision; commit says Refs #1578) | 2026-12-29T20:35Z
+#1583 | fixed | claude/issues-1583-1588-mathml-latex (HTML/EPUB <math> → inline LaTeX formula via TeX annotation or mathml::formula_latex, both walks; Closes #1583) | 2026-12-29T20:57Z
+#1588 | fixed | claude/issues-1583-1588-mathml-latex (JATS MathML-only formula → LaTeX inline/display/table cell; tex-math alternative still wins; Closes #1588) | 2026-12-29T20:57Z
