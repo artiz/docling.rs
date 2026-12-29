@@ -344,3 +344,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1595 | claimed | claude/issues-1580-1595-1625-docx-links | 2026-12-29T19:45Z
 #1625 | claimed | claude/issues-1580-1595-1625-docx-links | 2026-12-29T19:45Z
 #1554 | fixed | claude/issue-1554-rtf-xls-comments (RTF {\*\annotation} + XLS NOTE/TXO comments → notes-layer comment_section + Commented back-refs; docx_comments.rtf mirrored; XLS covered by synthetic BIFF unit test only, attachment 403; Closes #1554) | 2026-12-29T19:46Z
+#1579 | fixed | claude/issue-1579-csv-delimiter-consistency (header's top candidate on no data row + another header candidate on every row → switch, never to ':'; matches docling 2.159 byte-for-byte; Closes #1579) | 2026-12-29T19:57Z
