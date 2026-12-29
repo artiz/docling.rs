@@ -329,3 +329,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1541 | fixed | claude/issues-1541-1547-1549-xlsx-sheets (XLSX/XLSB drawing text boxes + SmartArt list, XLS TXO text; synthetic fixtures, attachments not downloadable; Closes #1541) | 2026-12-29T16:20Z
 #1547 | fixed | claude/issues-1541-1547-1549-xlsx-sheets (sheet with empty/unknown rel id dropped with warning, XLSX + XLSB; Closes #1547) | 2026-12-29T16:20Z
 #1549 | fixed | claude/issues-1541-1547-1549-xlsx-sheets (workbook sheets by namespace + unescaped names; cell styles without r / prefixed; Closes #1549) | 2026-12-29T16:20Z
+#1551 | claimed | claude/issue-1551-image-type-from-content | 2026-12-29T16:58Z
