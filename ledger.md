@@ -311,3 +311,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1434 | fixed | claude/issue-1434-options-apply-guard (every_option_reaches_the_converter guard w/ NOT_APPLIED list; DocumentConverter::pdf_pipeline shared by convert + PDF stream, StreamSettings -4 fields; Closes #1434) | 2026-12-25T21:15Z
 #1441 | claimed | claude/issue-1441-string-slice-ratchet | 2026-12-25T21:16Z
 #1441 | fixed | claude/issue-1441-string-slice-ratchet (clippy::string_slice per-file ratchet in lint job, baseline 535/69; weekly 60-round fuzz.yml; CFB string + ;PARAM= / MIME part-header mutants; mhtml start=/Content-ID + ics parameter seeds; Closes #1441) | 2026-12-25T21:42Z
+#1540 | claimed | claude/issues-1540-1605-rtf-picture-data | 2026-12-29T14:57Z
+#1605 | claimed | claude/issues-1540-1605-rtf-picture-data | 2026-12-29T14:57Z
