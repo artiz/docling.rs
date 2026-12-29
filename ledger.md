@@ -332,3 +332,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1551 | claimed | claude/issue-1551-image-type-from-content | 2026-12-29T16:58Z
 #1552 | claimed | claude/issues-1552-1615-rtf-field-links | 2026-12-29T17:16Z
 #1615 | claimed | claude/issues-1552-1615-rtf-field-links | 2026-12-29T17:16Z
+#1550 | fixed | claude/issues-1550-1597-pptx-runs-rels-entities (docling#4443 port: run links + b/i/u as inline groups; plain paragraphs unchanged (divergence: no all-false formatting); 2 upstream pptx fixtures skip groundtruth JSON until mirror refresh; Closes #1550) | 2026-12-29T17:16Z
+#1597 | fixed | claude/issues-1550-1597-pptx-runs-rels-entities (parse_rels unescapes attribute values; Closes #1597) | 2026-12-29T17:16Z
