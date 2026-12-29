@@ -316,3 +316,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1541 | claimed | claude/issues-1541-1547-1549-xlsx-sheets | 2026-12-29T15:16Z
 #1547 | claimed | claude/issues-1541-1547-1549-xlsx-sheets | 2026-12-29T15:16Z
 #1549 | claimed | claude/issues-1541-1547-1549-xlsx-sheets | 2026-12-29T15:16Z
+#1542 | claimed | claude/issues-1542-1545-doc-eq-textboxes | 2026-12-29T15:18Z
+#1545 | claimed | claude/issues-1542-1545-doc-eq-textboxes | 2026-12-29T15:18Z
