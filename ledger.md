@@ -313,3 +313,6 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1441 | fixed | claude/issue-1441-string-slice-ratchet (clippy::string_slice per-file ratchet in lint job, baseline 535/69; weekly 60-round fuzz.yml; CFB string + ;PARAM= / MIME part-header mutants; mhtml start=/Content-ID + ics parameter seeds; Closes #1441) | 2026-12-25T21:42Z
 #1540 | claimed | claude/issues-1540-1605-rtf-picture-data | 2026-12-29T14:57Z
 #1605 | claimed | claude/issues-1540-1605-rtf-picture-data | 2026-12-29T14:57Z
+#1541 | claimed | claude/issues-1541-1547-1549-xlsx-sheets | 2026-12-29T15:16Z
+#1547 | claimed | claude/issues-1541-1547-1549-xlsx-sheets | 2026-12-29T15:16Z
+#1549 | claimed | claude/issues-1541-1547-1549-xlsx-sheets | 2026-12-29T15:16Z
