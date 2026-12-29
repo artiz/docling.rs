@@ -361,3 +361,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1584 | fixed | claude/issues-1584-1599-1603-ods-sheets (row index per sheet, each region reads its own rows; 10k separated rows 10.9 s → 0.22 s, same output; Closes #1584) | 2026-12-29T22:51Z
 #1599 | fixed | claude/issues-1584-1599-1603-ods-sheets (hidden sheet read from table style's table-properties display=false, ta_extref copy too; Closes #1599) | 2026-12-29T22:51Z
 #1603 | fixed | claude/issues-1584-1599-1603-ods-sheets (repeat-budget cuts + MAX_TABLE_CELLS column cuts → page_incomplete notices; synthetic repros, attachments 403; Closes #1603) | 2026-12-29T22:51Z
+#1586 | claimed | claude/issue-1586-jats-nested-table | 2026-12-29T22:56Z
