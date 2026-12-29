@@ -326,3 +326,6 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1550 | claimed | claude/issues-1550-1597-pptx-runs-rels-entities | 2026-12-29T16:11Z
 #1597 | claimed | claude/issues-1550-1597-pptx-runs-rels-entities | 2026-12-29T16:11Z
 #1543 | fixed | claude/issue-1543-rtf-uc-fallback-newline (line break not counted in \uc fallback skip, text + math; PPT/RTF surrogate parts already fixed on master by #1561; Closes #1543) | 2026-12-29T16:17Z
+#1541 | fixed | claude/issues-1541-1547-1549-xlsx-sheets (XLSX/XLSB drawing text boxes + SmartArt list, XLS TXO text; synthetic fixtures, attachments not downloadable; Closes #1541) | 2026-12-29T16:20Z
+#1547 | fixed | claude/issues-1541-1547-1549-xlsx-sheets (sheet with empty/unknown rel id dropped with warning, XLSX + XLSB; Closes #1547) | 2026-12-29T16:20Z
+#1549 | fixed | claude/issues-1541-1547-1549-xlsx-sheets (workbook sheets by namespace + unescaped names; cell styles without r / prefixed; Closes #1549) | 2026-12-29T16:20Z
