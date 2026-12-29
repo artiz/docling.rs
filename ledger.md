@@ -340,3 +340,6 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1615 | fixed | claude/issues-1552-1615-rtf-field-links (field result edge spaces read off its source, written outside the link once; also fixes SeeISO join in docx_rich_tables_01.rtf; Closes #1615) | 2026-12-29T18:48Z
 #1578 | claimed | claude/issue-1578-typst-latex-merged-cells | 2026-12-29T19:06Z
 #1579 | claimed | claude/issue-1579-csv-delimiter-consistency | 2026-12-29T19:16Z
+#1580 | claimed | claude/issues-1580-1595-1625-docx-links | 2026-12-29T19:45Z
+#1595 | claimed | claude/issues-1580-1595-1625-docx-links | 2026-12-29T19:45Z
+#1625 | claimed | claude/issues-1580-1595-1625-docx-links | 2026-12-29T19:45Z
