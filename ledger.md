@@ -348,3 +348,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1625 | skipped | deliberate docling parity: is_rich_table_cell keeps a link-only cell plain (#833 comment, docx_rich_tables_01 groundtruth) — maintainer decision; reporter also asked Python docling | 2026-12-29T20:12Z
 #1595 | fixed | claude/issues-1580-1595-1625-docx-links (HYPERLINK fldSimple + complex fields → one link part, \l as fragment, bookmark-only → #id; docling#5816 port; 0/667 corpus diffs; Closes #1595) | 2026-12-29T20:26Z
 #1580 | fixed | claude/issues-1580-1595-1625-docx-links (already fixed on master by #1574; regression test pins list-item anchor + Pandoc span; Closes #1580) | 2026-12-29T20:26Z
+#1583 | claimed | claude/issues-1583-1588-mathml-latex | 2026-12-29T20:27Z
+#1588 | claimed | claude/issues-1583-1588-mathml-latex | 2026-12-29T20:27Z
