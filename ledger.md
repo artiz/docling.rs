@@ -322,3 +322,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1605 | fixed | claude/issues-1540-1605-rtf-picture-data (\binN bytes taken as picture data and stepped over by every brace scanner; attachments not downloadable, synthetic repros; Closes #1605) | 2026-12-29T15:37Z
 #1542 | fixed | claude/issues-1542-1545-doc-eq-textboxes (EQ field text read from the instruction: ruby as 'base (reading)', \f \b \r \l \a; Tika testWORD_phonetic.doc verified; Closes #1542) | 2026-12-29T16:05Z
 #1545 | fixed | claude/issues-1542-1545-doc-eq-textboxes (Word 6/95 text boxes: PlcfdoaMom 0x192 ctxbx + PlcftxbxTxt 0x222 → Word 97 placement; POI TestInvertedClassID.doc 4/4 boxes; Closes #1545) | 2026-12-29T16:05Z
+#1543 | claimed | claude/issue-1543-rtf-uc-fallback-newline | 2026-12-29T16:06Z
