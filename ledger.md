@@ -384,3 +384,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1608 | claimed | claude/issues-1608-1612-rtf-furniture-lists | 2026-12-30T03:24Z
 #1612 | claimed | claude/issues-1608-1612-rtf-furniture-lists | 2026-12-30T03:24Z
 #1600 | fixed | claude/issue-1600-odt-footnote-runs (note paragraphs read with runs_of, one line each; linked note → inline group of footnote runs (DOCX shape); footnotes.odt endnote now keeps its paragraph break; synthetic repro, attachment 403; 0/672 md + 2/672 json diffs (footnotes.odt + new fixture); Closes #1600) | 2026-12-30T03:38Z
+#1607 | fixed | claude/issue-1607-epub-doctype (container.xml + package document parsed with allow_dtd unless <!ENTITY, ODF's rule; parse error no longer reported as 'no rootfile'; synthetic repros, attachment 403; 0/671 md+json diffs; Closes #1607) | 2026-12-30T04:00Z
