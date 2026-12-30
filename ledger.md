@@ -417,3 +417,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1626 | fixed | claude/issues-1625-1626-1628-docx-table-cells (Caption-styled paragraph right above a table → table caption (plain text relabelled, run group wrapped in empty caption item); documented divergence; Closes #1626) | 2026-12-30T12:18Z
 #1628 | fixed | claude/issues-1625-1626-1628-docx-table-cells (cell with comment range/reference → rich cell, comment linked + written by Pandoc; own python-docx fixture, attachment 403; 2/679 md+json+pandoc diffs = new fixture + pandoc_table_cell_hyperlink; Closes #1628) | 2026-12-30T12:18Z
 #1624 | claimed | claude/issue-1624-pdf-page-plan | 2026-12-30T13:16Z
+#1633 | claimed | claude/issue-1633-msg-codepage | 2026-12-30T13:27Z
