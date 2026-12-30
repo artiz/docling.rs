@@ -404,3 +404,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1592 | claimed | claude/issue-1592-xlsx-cell-links | 2026-12-30T09:16Z
 #1617 | fixed | claude/issue-1617-metafile-font-bytes (usvg font_resolver swaps a selected face's File source for its bytes in the same slot, db kept per process; 20x20-text EMF docx 128→103 ms, font opens 2448→109, output identical; 0/671 md+json diffs; Closes #1617) | 2026-12-30T09:18Z
 #1592 | fixed | claude/issue-1592-xlsx-cell-links (<hyperlink> via sheet rels → RichTableCell over linked text item (docling#5850 shape), range/location/internal rules; literal HYPERLINK() formula too (documented extension); own fixture, attachment 403; 1/679 md+json diffs = new fixture; instr flat; Closes #1592) | 2026-12-30T10:22Z
+#1619 | claimed | claude/issues-1619-1620-item-tree-cost | 2026-12-30T10:23Z
+#1620 | claimed | claude/issues-1619-1620-item-tree-cost | 2026-12-30T10:23Z
