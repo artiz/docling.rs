@@ -371,3 +371,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1587 | fixed | claude/issue-1587-xls-tolerant-cfb (cfb-crate Cfb/Io error → Workbook stream read by backend/cfb.rs, re-wrapped alone, calamine retried; synthetic misordered-directory repro, attachment 403; 0/671 md+json diffs; Closes #1587) | 2026-12-29T23:54Z
 #1590 | claimed | claude/issue-1590-html-table-in-open-p | 2026-12-30T00:11Z
 #1586 | fixed | claude/issue-1586-jats-nested-table (own rows only, inner table flattened into its cell's plain text; documented divergence from docling (skips the table); 0/562 corpus diffs; Closes #1586) | 2026-12-30T00:18Z
+#1591 | fixed | claude/issues-1591-1592-1593-xlsx-notices-links (PARTIAL: oversized sheet → page_skipped notice, also from_sparse error; part 2 (read sparse sheet without dense grid) open — commit says Refs #1591) | 2026-12-30T00:32Z
+#1593 | fixed | claude/issues-1591-1592-1593-xlsx-notices-links (formulas with <f> and no value counted per sheet → page_incomplete notice; t=str empty <v> not counted; 0/671 diffs; Closes #1593) | 2026-12-30T00:32Z
