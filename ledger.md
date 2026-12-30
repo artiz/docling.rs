@@ -412,3 +412,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1628 | claimed | claude/issues-1625-1626-1628-docx-table-cells | 2026-12-30T11:21Z
 #1619 | fixed | claude/issues-1619-1620-item-tree-cost (PARTIAL step 1: TreeKind Table/Picture image+chart/Track image boxed + TreeItem source/revision/code_meta boxed; TreeItem 1056→568 B, 300k-run DOCX peak 495→355 MB; step 2 (group remaining rare fields) open — commit says Refs #1619) | 2026-12-30T11:27Z
 #1620 | fixed | claude/issues-1619-1620-item-tree-cost (TableTally running count in md/docx/html tree walkers; 48k tables 6.0→0.75 s; 0/678 md+json diffs; Closes #1620) | 2026-12-30T11:27Z
+#1622 | fixed | claude/issue-1622-pandoc-streaming (PARTIAL: AST written as walked + plain-table rows streamed, byte-identical 0/678; 40k-row sheet 1324->297 MB, 1.9MB md 597->329 MB; docling JSON Value (copy 1) remains — commit says Refs #1622) | 2026-12-30T12:06Z
