@@ -379,3 +379,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1600 | claimed | claude/issue-1600-odt-footnote-runs | 2026-12-30T02:11Z
 #1598 | fixed | claude/issues-1598-1602-odf-comments (officeooo:annotation on a slide → notes comment_section comment-slide{p}-{n} after the slide, skipped by walk + title check; documented divergence (docling#4648); synthetic repro, attachment 403; 1/673 md + 2/673 json diffs = the new fixtures only; Closes #1598) | 2026-12-30T02:23Z
 #1602 | fixed | claude/issues-1598-1602-odf-comments (thread on an inline group placed beside it under its parent, runs carry the ref (DOCX shape); md/text no longer lose it, HTML no longer glues it; documented divergence; Closes #1602) | 2026-12-30T02:23Z
+#1601 | claimed | claude/issue-1601-odf-metafile-pictures | 2026-12-30T02:30Z
