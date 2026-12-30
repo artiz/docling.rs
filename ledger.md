@@ -406,3 +406,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1592 | fixed | claude/issue-1592-xlsx-cell-links (<hyperlink> via sheet rels → RichTableCell over linked text item (docling#5850 shape), range/location/internal rules; literal HYPERLINK() formula too (documented extension); own fixture, attachment 403; 1/679 md+json diffs = new fixture; instr flat; Closes #1592) | 2026-12-30T10:22Z
 #1619 | claimed | claude/issues-1619-1620-item-tree-cost | 2026-12-30T10:23Z
 #1620 | claimed | claude/issues-1619-1620-item-tree-cost | 2026-12-30T10:23Z
+#1622 | claimed | claude/issue-1622-pandoc-streaming | 2026-12-30T11:16Z
