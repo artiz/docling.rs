@@ -394,3 +394,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1610 | fixed | claude/issue-1610-md-cell-pictures (Markdown writer pairs a rich cell's <!-- image --> markers with its cell_blocks pictures under embedded/referenced; placeholder unchanged; 0/671 md+json diffs; embedded md: 14/675 diffs, all picture-in-cell fixtures; synthetic/corpus repro, attachment 403; Closes #1610) | 2026-12-30T06:33Z
 #1611 | claimed | claude/issue-1611-docx-numbered-cells | 2026-12-30T06:33Z
 #1611 | fixed | claude/issue-1611-docx-numbered-cells (plain cell with one visibly numbered paragraph gets list_marker ahead of its text, counter shared with body lists; documented divergence from docling; own fixture docx_numbered_cells.docx (python-docx), attachment 403; 1/676 md+json diffs = new fixture; Closes #1611) | 2026-12-30T07:14Z
+#1616 | claimed | claude/issues-1616-1627-slide-furniture | 2026-12-30T07:16Z
+#1627 | claimed | claude/issues-1616-1627-slide-furniture | 2026-12-30T07:16Z
