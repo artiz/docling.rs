@@ -422,3 +422,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1633 | fixed | claude/issue-1633-msg-codepage (no 3FFD → locale 3FF1 ANSI page, then 3FDE, then 1252; 8-bit body invalid in 3FDE → message page; documented divergence; POI files verified (4 fixed, cyrillic unchanged); 0/679 md+json diffs; Closes #1633) | 2026-12-30T14:00Z
 #1629 | claimed | claude/issue-1629-internal-link-anchors | 2026-12-30T14:01Z
 #1629 | fixed | claude/issue-1629-internal-link-anchors (PARTIAL: HTML/EPUB reader keeps id/<a name> targeted by internal links as TreeItem::anchors; HTML writer writes linked anchors (heading id / span id), Pandoc gets them too; JSON unchanged; 0/679 md+json, 3/679 html diffs (link-target fixtures); wiki_duck +4% instr; LaTeX/Typst/Markdown + file-qualified EPUB open — commit says Refs #1629) | 2026-12-30T14:30Z
+#1632 | claimed | claude/issue-1632-md-inline-html-format | 2026-12-30T15:16Z
