@@ -381,3 +381,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1602 | fixed | claude/issues-1598-1602-odf-comments (thread on an inline group placed beside it under its parent, runs carry the ref (DOCX shape); md/text no longer lose it, HTML no longer glues it; documented divergence; Closes #1602) | 2026-12-30T02:23Z
 #1601 | claimed | claude/issue-1601-odf-metafile-pictures | 2026-12-30T02:30Z
 #1607 | claimed | claude/issue-1607-epub-doctype | 2026-12-30T03:17Z
+#1608 | claimed | claude/issues-1608-1612-rtf-furniture-lists | 2026-12-30T03:24Z
+#1612 | claimed | claude/issues-1608-1612-rtf-furniture-lists | 2026-12-30T03:24Z
