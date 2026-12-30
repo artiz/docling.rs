@@ -398,3 +398,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1627 | claimed | claude/issues-1616-1627-slide-furniture | 2026-12-30T07:16Z
 #1618 | claimed | claude/issue-1618-docx-code-check-order | 2026-12-30T08:02Z
 #1617 | claimed | claude/issue-1617-metafile-font-bytes | 2026-12-30T08:02Z
+#1616 | fixed | claude/issues-1616-1627-slide-furniture (ODP master-page shapes + footer-decl/date-time-decl named by the slide → furniture under the slide, drawing-page display flags honoured; documented divergence; LibreOffice-written fixture, attachment 403; 0/673 md + 2/673 json diffs = new fixtures; Closes #1616) | 2026-12-30T08:22Z
+#1627 | fixed | claude/issues-1616-1627-slide-furniture (PPTX non-placeholder text boxes of layout/master → slide furniture, showMasterSp honoured, parts read once with placeholder map + text prefilter (+0.9% instr); python-pptx fixture; Closes #1627) | 2026-12-30T08:22Z
