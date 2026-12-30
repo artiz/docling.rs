@@ -376,3 +376,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1590 | fixed | claude/issue-1590-html-table-in-open-p (quirks-mode <p> holding a <table> walked as blocks in html_tree + flat walk; own fixture table_after_open_p.html; 1/672 diffs = the new fixture only; Closes #1590) | 2026-12-30T01:00Z
 #1598 | claimed | claude/issues-1598-1602-odf-comments | 2026-12-30T01:16Z
 #1602 | claimed | claude/issues-1598-1602-odf-comments | 2026-12-30T01:16Z
+#1600 | claimed | claude/issue-1600-odt-footnote-runs | 2026-12-30T02:11Z
