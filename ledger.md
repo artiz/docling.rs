@@ -402,3 +402,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1627 | fixed | claude/issues-1616-1627-slide-furniture (PPTX non-placeholder text boxes of layout/master → slide furniture, showMasterSp honoured, parts read once with placeholder map + text prefilter (+0.9% instr); python-pptx fixture; Closes #1627) | 2026-12-30T08:22Z
 #1618 | fixed | claude/issue-1618-docx-code-check-order (list/cell/monospace refusals before the code-signal regexes, same answer; 0/671 md+json diffs; docx_rich_tables_01 -50% instr; no new test (pure reorder, corpus is the net); Closes #1618) | 2026-12-30T08:49Z
 #1592 | claimed | claude/issue-1592-xlsx-cell-links | 2026-12-30T09:16Z
+#1617 | fixed | claude/issue-1617-metafile-font-bytes (usvg font_resolver swaps a selected face's File source for its bytes in the same slot, db kept per process; 20x20-text EMF docx 128→103 ms, font opens 2448→109, output identical; 0/671 md+json diffs; Closes #1617) | 2026-12-30T09:18Z
