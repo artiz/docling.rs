@@ -369,3 +369,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1585 | fixed | claude/issues-1585-1589-pdf-font-decoding (Type 3 widths scaled by /FontMatrix, height from own /FontBBox (flipped box handled); usual 0.001 matrix unchanged; corpus text-layer: only dotnet-csharp emoji Type3 cells move, now matching pdftotext; Closes #1585) | 2026-12-29T23:44Z
 #1589 | fixed | claude/issues-1585-1589-pdf-font-decoding (a /Differences name shared by several codes no longer overrides an identity ToUnicode; synthetic repros, attachments 403; Closes #1589) | 2026-12-29T23:44Z
 #1587 | fixed | claude/issue-1587-xls-tolerant-cfb (cfb-crate Cfb/Io error → Workbook stream read by backend/cfb.rs, re-wrapped alone, calamine retried; synthetic misordered-directory repro, attachment 403; 0/671 md+json diffs; Closes #1587) | 2026-12-29T23:54Z
+#1590 | claimed | claude/issue-1590-html-table-in-open-p | 2026-12-30T00:11Z
