@@ -374,3 +374,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1591 | fixed | claude/issues-1591-1592-1593-xlsx-notices-links (PARTIAL: oversized sheet → page_skipped notice, also from_sparse error; part 2 (read sparse sheet without dense grid) open — commit says Refs #1591) | 2026-12-30T00:32Z
 #1593 | fixed | claude/issues-1591-1592-1593-xlsx-notices-links (formulas with <f> and no value counted per sheet → page_incomplete notice; t=str empty <v> not counted; 0/671 diffs; Closes #1593) | 2026-12-30T00:32Z
 #1590 | fixed | claude/issue-1590-html-table-in-open-p (quirks-mode <p> holding a <table> walked as blocks in html_tree + flat walk; own fixture table_after_open_p.html; 1/672 diffs = the new fixture only; Closes #1590) | 2026-12-30T01:00Z
+#1598 | claimed | claude/issues-1598-1602-odf-comments | 2026-12-30T01:16Z
+#1602 | claimed | claude/issues-1598-1602-odf-comments | 2026-12-30T01:16Z
