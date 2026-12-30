@@ -391,3 +391,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1609 | claimed | claude/issue-1609-docx-table-in-textbox | 2026-12-30T04:43Z
 #1610 | claimed | claude/issue-1610-md-cell-pictures | 2026-12-30T05:16Z
 #1609 | fixed | claude/issue-1609-docx-table-in-textbox (box holding a w:tbl walked in document order, table via handle_tables; box without a table unchanged; documented divergence ahead of docling#6357; synthetic DML+VML repro, attachment 403; 0/671 md+json diffs; Closes #1609) | 2026-12-30T05:23Z
+#1610 | fixed | claude/issue-1610-md-cell-pictures (Markdown writer pairs a rich cell's <!-- image --> markers with its cell_blocks pictures under embedded/referenced; placeholder unchanged; 0/671 md+json diffs; embedded md: 14/675 diffs, all picture-in-cell fixtures; synthetic/corpus repro, attachment 403; Closes #1610) | 2026-12-30T06:33Z
