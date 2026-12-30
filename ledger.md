@@ -420,3 +420,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1633 | claimed | claude/issue-1633-msg-codepage | 2026-12-30T13:27Z
 #1624 | fixed | claude/issue-1624-pdf-page-plan (PARTIAL step: refine_regions gains dedup_pictures + scan merge_overlapping_regulars (repro 4→1 region); page_plan module under ocr-prep: text_less/bitmap_regions, detector_rect, uncovered/words_and_ocr_cells, worker calls them; native output unchanged; option 2 plan type, picture/table selection, fp32 retry, quality open — commit says Refs #1624; continue when merged) | 2026-12-30T13:40Z
 #1633 | fixed | claude/issue-1633-msg-codepage (no 3FFD → locale 3FF1 ANSI page, then 3FDE, then 1252; 8-bit body invalid in 3FDE → message page; documented divergence; POI files verified (4 fixed, cyrillic unchanged); 0/679 md+json diffs; Closes #1633) | 2026-12-30T14:00Z
+#1629 | claimed | claude/issue-1629-internal-link-anchors | 2026-12-30T14:01Z
