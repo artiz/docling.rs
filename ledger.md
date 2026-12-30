@@ -426,3 +426,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1634 | claimed | claude/issue-1634-ppt-powerpoint4 | 2026-12-30T16:31Z
 #1632 | fixed | claude/issue-1632-md-inline-html-format (closed inline format tags paired among a block's runs → script/bold/italic/underline/strike, code/kbd/samp around text → code span; unclosed unchanged; cell with one is rich; documented divergence until docling#5204; own fixture, attachment 403; 2/680 md+json+html diffs = html_blocks.md (<b>x</b> cell) + new fixture; instr flat; Closes #1632) | 2026-12-30T16:46Z
 #1640 | claimed | claude/issue-1640-xlsx-gap-sheet-names | 2026-12-30T17:03Z
+#1629 | claimed | claude/issue-1629-anchors-latex-typst-md (step 2 after #1679 merged: LaTeX/Typst/Markdown + file-qualified EPUB) | 2026-12-30T17:16Z
