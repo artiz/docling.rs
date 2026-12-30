@@ -407,3 +407,6 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1619 | claimed | claude/issues-1619-1620-item-tree-cost | 2026-12-30T10:23Z
 #1620 | claimed | claude/issues-1619-1620-item-tree-cost | 2026-12-30T10:23Z
 #1622 | claimed | claude/issue-1622-pandoc-streaming | 2026-12-30T11:16Z
+#1625 | claimed | claude/issues-1625-1626-1628-docx-table-cells | 2026-12-30T11:21Z
+#1626 | claimed | claude/issues-1625-1626-1628-docx-table-cells | 2026-12-30T11:21Z
+#1628 | claimed | claude/issues-1625-1626-1628-docx-table-cells | 2026-12-30T11:21Z
