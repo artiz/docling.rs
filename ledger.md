@@ -396,3 +396,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1611 | fixed | claude/issue-1611-docx-numbered-cells (plain cell with one visibly numbered paragraph gets list_marker ahead of its text, counter shared with body lists; documented divergence from docling; own fixture docx_numbered_cells.docx (python-docx), attachment 403; 1/676 md+json diffs = new fixture; Closes #1611) | 2026-12-30T07:14Z
 #1616 | claimed | claude/issues-1616-1627-slide-furniture | 2026-12-30T07:16Z
 #1627 | claimed | claude/issues-1616-1627-slide-furniture | 2026-12-30T07:16Z
+#1618 | claimed | claude/issue-1618-docx-code-check-order | 2026-12-30T08:02Z
+#1617 | claimed | claude/issue-1617-metafile-font-bytes | 2026-12-30T08:02Z
