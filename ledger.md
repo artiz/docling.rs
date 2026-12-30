@@ -423,3 +423,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1629 | claimed | claude/issue-1629-internal-link-anchors | 2026-12-30T14:01Z
 #1629 | fixed | claude/issue-1629-internal-link-anchors (PARTIAL: HTML/EPUB reader keeps id/<a name> targeted by internal links as TreeItem::anchors; HTML writer writes linked anchors (heading id / span id), Pandoc gets them too; JSON unchanged; 0/679 md+json, 3/679 html diffs (link-target fixtures); wiki_duck +4% instr; LaTeX/Typst/Markdown + file-qualified EPUB open — commit says Refs #1629) | 2026-12-30T14:30Z
 #1632 | claimed | claude/issue-1632-md-inline-html-format | 2026-12-30T15:16Z
+#1634 | claimed | claude/issue-1634-ppt-powerpoint4 | 2026-12-30T16:31Z
