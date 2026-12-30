@@ -389,3 +389,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1608 | fixed | claude/issues-1608-1612-rtf-furniture-lists (header/footer groups → furniture section groups 'page header'/'page footer' after body, deduped, page-number fields dropped; md default unchanged; 4/671 json diffs = RTF fixtures gaining their furniture; synthetic repro, attachment 403; Closes #1608) | 2026-12-30T04:43Z
 #1612 | fixed | claude/issues-1608-1612-rtf-furniture-lists (letter/roman marker closed by . or ) kept as text prefix of a bullet, docling's '- a) Apples'; 0/671 md diffs; Closes #1612) | 2026-12-30T04:43Z
 #1609 | claimed | claude/issue-1609-docx-table-in-textbox | 2026-12-30T04:43Z
+#1610 | claimed | claude/issue-1610-md-cell-pictures | 2026-12-30T05:16Z
