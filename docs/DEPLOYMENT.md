@@ -248,6 +248,34 @@ to build), `DOCLING_RS_NO_ASR=1` (skip the ~150 MB Whisper models),
 fetches missing model files. Uninstall:
 `rm -rf /usr/local/docling.rs /usr/local/bin/docling-rs /etc/profile.d/docling-rs.sh`.
 
+## Installing with Nix — `flake.nix`
+
+The repository is a Nix flake (#1710): the `docling-rs` CLI, built from the
+checkout's `Cargo.lock` with nixpkgs' Rust toolchain.
+
+```bash
+nix run github:docling-project/docling.rs -- report.docx      # one-off run
+nix profile install github:docling-project/docling.rs        # onto the PATH
+nix develop                                                  # cargo, clippy, rustfmt, ONNX Runtime
+```
+
+In a NixOS or home-manager configuration, take the flake as an input and use
+`inputs.docling-rs.packages.${system}.default`, or apply
+`inputs.docling-rs.overlays.default` for `pkgs.docling-rs`. Systems:
+`x86_64-linux`, `aarch64-linux`, `aarch64-darwin` (nixpkgs dropped Intel Macs
+after 26.05). `flake.lock` pins nixpkgs; `nix flake update` moves it.
+
+Nix builds offline, so the package cannot link the ONNX Runtime that
+`ort-sys` downloads: it is built with `--features ort-load-dynamic` (#504)
+and `dlopen`s nixpkgs' `onnxruntime`, whose path its wrapper sets as the
+default `ORT_DYLIB_PATH` (your own value wins). The ONNX models are not in
+the package — the store is read-only, so put them where the CLI looks:
+`download_dependencies.sh` in the directory you convert from, or anywhere
+with `DOCLING_RS_MODELS_DIR` pointing at the resulting `.models`
+(`docling-rs doctor` lists what it finds). Office, HTML, Markdown and e-mail
+convert without them. `nix flake check` builds the package and runs a
+model-free conversion.
+
 ## Configuration & Environment Variables
 
 `docling-serve` is configured via CLI arguments and environment variables:

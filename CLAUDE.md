@@ -91,6 +91,11 @@ pipx run ruff==0.17.8 check crates/docling-py      # the Python lint gate (versi
 cargo test -p docling-pdf --features pdfium --lib raster:: pdfium_backend::  # the pdfium oracle tests (need .pdfium/lib)
 ```
 
+- `flake.nix` (#1710) builds the CLI with `ort-load-dynamic` against
+  nixpkgs' `onnxruntime`; nixpkgs links `-sys` crates to the system library,
+  so a new one in `Cargo.lock` needs its nixpkgs package in the flake's
+  `buildInputs` (`nix flake check` builds it and converts a file).
+  `flake.lock` pins nixpkgs: a raised MSRV may need `nix flake update`.
 - Prefer `--lib --tests` over bare `cargo test`: it skips example binaries,
   each of which statically links onnxruntime (~0.3–5 GB of `target/` churn).
 - Dependencies build optimized in dev and test (`[profile.dev.package."*"]

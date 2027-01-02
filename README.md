@@ -74,6 +74,8 @@ docling-rs example.pdf          # Markdown on stdout
 cargo install --locked docling-cli
 curl -fsSL https://raw.githubusercontent.com/docling-project/docling.rs/master/scripts/install/download_dependencies.sh | sh -s -- --cli
 
+nix run github:docling-project/docling.rs -- report.docx   # Nix flake (models: download_dependencies.sh)
+
 pip install docling-rs          # Python — drop-in for docling's, MarkItDown's, Marker's and MinerU's APIs
 npm install docling.rs          # Node.js / Bun
 cargo add docling               # Rust library
