@@ -433,3 +433,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1629 | claimed | claude/issue-1629-anchors-md-epub (step 3 after #1687 merged: Markdown anchors, list-item/cell destinations, file-qualified EPUB) | 2026-12-31T09:16Z
 #1629 | fixed | claude/issue-1629-anchors-md-epub (PARTIAL step 3: EPUB id reused by a later chapter renamed <stem>_<id> with its #id / file#id links, so each link leads to its own chapter; unique-id books keep docling hrefs; 0/682 md+json+html diffs, instr flat; whole-document links (chapter2.xhtml), Markdown anchors, list-item/cell destinations open — commit says Refs #1629; continue when merged) | 2026-12-31T10:39Z
 #1693 | claimed | claude/issue-1693-input-formats (step 1: FB2/OPML/BibTeX) | 2027-01-01T23:16Z
+#1694 | claimed | claude/issue-1694-mcp-convert-batch | 2027-01-02T00:04Z
