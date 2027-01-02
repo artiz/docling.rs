@@ -439,3 +439,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1695 | needs-info | Homebrew tap needs maintainer decisions first: tap repo (e.g. docling-project/homebrew-tap) + a push token secret for release.yml; release ships only aarch64-apple-darwin (cli-binaries.yml), no Intel mac binary — formula would be arm64-only | 2027-01-02T01:05Z
 #1697 | claimed | claude/issues-1697-1698-pptx-inline-groups | 2027-01-02T01:20Z
 #1698 | claimed | claude/issues-1697-1698-pptx-inline-groups | 2027-01-02T01:20Z
+#1697 | fixed | claude/issues-1697-1698-pptx-inline-groups (inline group enters its first located run's page in tree lowering + docling-JSON reader; python-pptx fixture + unit test; 3/684 md+json diffs = new fixture + 2 pptx fixtures losing doubled spaces; instr flat; Closes #1697) | 2027-01-02T02:45Z
+#1698 | fixed | claude/issues-1697-1698-pptx-inline-groups (PPTX tree sets inline_whitespace, runs already edge-trimmed; no legacy join space; same diffs; Closes #1698) | 2027-01-02T02:45Z
