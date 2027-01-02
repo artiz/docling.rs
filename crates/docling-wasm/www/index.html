@@ -288,6 +288,14 @@
     <label id="renderWrap" title="Render the Markdown as HTML instead of showing the source.">
       <input type="checkbox" id="render"> preview
     </label>
+    <label title="Convert only a PDF's first N pages; empty = all pages.">Pages
+      <input type="number" id="maxPages" min="1" placeholder="all">
+    </label>
+  </div>
+
+  <!-- One flowing row for everything PDF- and model-related: the
+       controls wrap to fill the form, no hard break between them. -->
+  <div class="row" id="pdfRow">
     <label title="Read a PDF's embedded text layer and nothing else: no model is downloaded or run, so it is the fastest way to load a PDF — docling's text_layer_only. flat = paragraphs in reading order; structured = headings, lists, paragraphs and simple tables read off the fonts and the layout by rule. Scanned pages and images come back empty: they need OCR. Kept in the URL as ?text_layer_only=flat|structured.">Text layer only
       <select id="textLayer">
         <option value="off" selected>off</option>
@@ -298,12 +306,6 @@
     <label id="structureWrap" title="For PDFs that carry a text layer: also run the layout model, so headings, tables and pictures come out instead of flat paragraphs. The text still comes from the PDF (exact, no OCR), so it stays far faster than OCR — but it needs the layout model.">
       <input type="checkbox" id="structure"> PDF structure
     </label>
-    <label title="Convert only a PDF's first N pages; empty = all pages.">Pages
-      <input type="number" id="maxPages" min="1" placeholder="all">
-    </label>
-  </div>
-
-  <div class="row" id="ocrRow">
     <label title="Recognition model for scanned pages.">OCR language
       <select id="lang">
         <option value="en" selected>English</option>
