@@ -447,3 +447,4 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1705 | claimed | claude/issue-1705-wasm-text-layer-mode | 2027-01-02T11:16Z
 #1705 | fixed | claude/issue-1705-wasm-text-layer-mode (demo-only: 'Text layer only' select off/flat/structured → convert_with_options text_layer_only, model controls disabled + note, no OCR fallback, ?text_layer_only in URL; verified in headless Chromium with the real wasm; no crate source touched; Closes #1705) | 2027-01-02T11:29Z
 #1693 | fixed | claude/issue-1693-jp2-opus (step 3, completes the issue: JPEG 2000 .jp2/.j2k/.jpx as image input via existing hayro-jpeg2000 (render::jpx::decode_rgb, caps before decode, panic caught), content sniff + mime; .opus/audio/opus routed to audio (ffmpeg fallback, no new dep); e2e jp2 vs webp twin with models; 0/691 md+json diffs, instr flat; Closes #1693) | 2027-01-02T12:59Z
+#1710 | claimed | claude/issue-1710-nix-flake | 2027-01-02T17:17Z
