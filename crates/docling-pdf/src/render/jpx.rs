@@ -110,6 +110,62 @@ pub fn decode(data: &[u8], indexed: bool, target: Option<(u32, u32)>) -> Result<
     })
 }
 
+/// Decode a JPEG 2000 image *input* (#1693: `.jp2`, `.j2k`, `.jpx` through
+/// layout and OCR) to RGB, the way the image pipeline hands every raster to
+/// the models: gray spread to three channels, CMYK by the naive inversion
+/// the renderer uses, transparency onto white (docling's `to_rgb`, #1149).
+///
+/// `max_side` (the image input's `DOCLING_RS_MAX_IMAGE_PIXELS` per-side cap)
+/// and `max_alloc` (its 256 MiB budget) are checked on the size the header
+/// declares, before a sample is decoded: a few-KB codestream can declare a
+/// gigapixel canvas. A decoder panic is an error, not a dead process.
+#[cfg(feature = "ml")]
+pub fn decode_rgb(data: &[u8], max_side: u32, max_alloc: u64) -> Result<image::RgbImage, String> {
+    let settings = DecodeSettings::default();
+    let header = Image::new(data, &settings).map_err(|e| format!("jpx: {e:?}"))?;
+    let (w, h) = (header.width(), header.height());
+    if w > max_side || h > max_side {
+        return Err(format!(
+            "image dimensions {w}x{h} exceed the {max_side}px per-side cap \
+             (DOCLING_RS_MAX_IMAGE_PIXELS overrides)"
+        ));
+    }
+    // Four 8-bit channels at most (CMYK, RGBA) plus the RGB result.
+    if u64::from(w) * u64::from(h) * 7 > max_alloc {
+        return Err(format!(
+            "image dimensions {w}x{h} exceed the decode memory budget"
+        ));
+    }
+    let d = std::panic::catch_unwind(|| decode(data, false, None))
+        .map_err(|_| "the JPEG 2000 decoder failed on this file".to_string())??;
+    let pixels = d.width * d.height;
+    let mut rgb = Vec::with_capacity(pixels * 3);
+    for (i, px) in d.data.chunks_exact(d.ncomp).enumerate() {
+        let c = match d.ncomp {
+            1 | 2 => [px[0]; 3],
+            4 => {
+                // CMYK (or a four-component ICC space): 255 - min(255, c + k).
+                let k = u16::from(px[3]);
+                let inv = |c: u8| 255 - (u16::from(c) + k).min(255) as u8;
+                [inv(px[0]), inv(px[1]), inv(px[2])]
+            }
+            _ => [px[0], px[1], px[2]],
+        };
+        match &d.alpha {
+            // Over white: c·a + 255·(1 − a), rounded.
+            Some(alpha) => {
+                let a = u32::from(alpha[i]);
+                for v in c {
+                    rgb.push(((u32::from(v) * a + 255 * (255 - a) + 127) / 255) as u8);
+                }
+            }
+            None => rgb.extend_from_slice(&c),
+        }
+    }
+    image::RgbImage::from_raw(d.width as u32, d.height as u32, rgb)
+        .ok_or_else(|| "jpx: decoded pixel buffer does not match its size".to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -204,5 +260,32 @@ mod tests {
         let mut truncated = fixture("gray_12x9.jp2");
         truncated.truncate(60);
         let _ = decode(&truncated, false, None); // either way, no panic
+    }
+
+    /// #1693: an image input decodes to RGB — gray spread, alpha over white —
+    /// and the caps hold before a sample is decoded.
+    #[cfg(feature = "ml")]
+    #[test]
+    fn image_input_decodes_to_rgb_within_its_caps() {
+        let gray = decode_rgb(&fixture("gray_12x9.j2k"), 30_000, 1 << 28).unwrap();
+        assert_eq!(gray.dimensions(), (12, 9));
+        assert_eq!(gray.get_pixel(3, 2).0, [(3 * 21 + 2 * 3) as u8; 3]);
+        let rgb = decode_rgb(&fixture("rgb_8x6.jp2"), 30_000, 1 << 28).unwrap();
+        assert_eq!(rgb.get_pixel(2, 1).0, [64, 40, 51]);
+        let rgba = fixture("rgba_8x6.jp2");
+        let d = decode(&rgba, false, None).unwrap();
+        let flat = decode_rgb(&rgba, 30_000, 1 << 28).unwrap();
+        let alpha = d.alpha.as_ref().expect("the fixture has alpha");
+        for (i, px) in flat.pixels().enumerate() {
+            let a = u32::from(alpha[i]);
+            for c in 0..3 {
+                let v = u32::from(d.data[i * 3 + c]);
+                assert_eq!(u32::from(px.0[c]), (v * a + 255 * (255 - a) + 127) / 255);
+            }
+        }
+        let err = decode_rgb(&fixture("rgb_8x6.jp2"), 7, 1 << 28).unwrap_err();
+        assert!(err.contains("per-side cap"), "{err}");
+        let err = decode_rgb(&fixture("rgb_8x6.jp2"), 30_000, 100).unwrap_err();
+        assert!(err.contains("memory budget"), "{err}");
     }
 }

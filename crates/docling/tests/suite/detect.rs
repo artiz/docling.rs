@@ -49,6 +49,10 @@ fn corpus_files_are_detected_by_content() {
         ("tests/data/html/sources/hyperlink_03.html", Html),
         ("tests/data/tiff/sources/2206.01062.tif", Image),
         ("tests/data/heif/sources/inspection_report.heic", Image),
+        (
+            "crates/docling/tests/fixtures/jpeg2000/webp-test.jp2",
+            Image,
+        ),
         ("crates/docling/tests/data/djvu/sources/example.djvu", Djvu),
         ("tests/data/audio/sources/sample_10s.mp3", Audio),
         ("tests/data/audio/sources/sample_10s_audio-aac.aac", Audio),

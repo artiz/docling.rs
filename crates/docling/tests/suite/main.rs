@@ -65,6 +65,7 @@ mod in_memory_assets;
 mod input_robustness;
 mod ipynb;
 mod iwork;
+mod jpeg2000_input;
 mod jpx_pictures;
 mod json_prov;
 mod keep_table_regions;

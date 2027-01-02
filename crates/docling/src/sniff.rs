@@ -338,8 +338,12 @@ pub(crate) fn looks_like_text(bytes: &[u8]) -> bool {
 }
 
 /// The magic of the raster formats the image pipeline decodes: PNG, JPEG,
-/// GIF, BMP, TIFF (both byte orders), WebP.
+/// GIF, BMP, TIFF (both byte orders), WebP, JPEG 2000 (#1693).
 fn looks_like_image(bytes: &[u8]) -> bool {
+    // JP2 / JPX signature box, or a bare J2K codestream (SOC + SIZ).
+    if bytes.starts_with(b"\0\0\0\x0cjP  \r\n\x87\n") || bytes.starts_with(b"\xFF\x4F\xFF\x51") {
+        return true;
+    }
     bytes.starts_with(b"\x89PNG\r\n\x1a\n")
         || bytes.starts_with(b"\xFF\xD8\xFF")
         || bytes.starts_with(b"GIF87a")
@@ -703,6 +707,9 @@ mod tests {
             &b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR"[..],
             b"\xFF\xD8\xFF\xE0\0\x10JFIF",
             b"RIFF\0\0\0\0WEBPVP8 ",
+            // JPEG 2000 (#1693): a JP2 signature box, a bare codestream.
+            b"\0\0\0\x0cjP  \r\n\x87\n\0\0\0\x14ftypjp2 ",
+            b"\xFF\x4F\xFF\x51\0\x2f",
         ] {
             assert_eq!(detect_any(image), Some(InputFormat::Image));
         }

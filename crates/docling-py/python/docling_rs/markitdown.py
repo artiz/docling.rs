@@ -319,11 +319,15 @@ _MIME_EXTENSIONS = {
     "image/bmp": ".bmp",
     "image/tiff": ".tiff",
     "image/webp": ".webp",
+    "image/jp2": ".jp2",
+    "image/jpx": ".jpx",
     "audio/mpeg": ".mp3",
     "audio/wav": ".wav",
     "audio/x-wav": ".wav",
     "audio/mp4": ".m4a",
     "audio/x-m4a": ".m4a",
+    "audio/ogg": ".ogg",
+    "audio/opus": ".opus",
     "video/mp4": ".mp4",
 }
 
@@ -342,8 +346,9 @@ _TEXT_EXTENSIONS = {
     ".rss", ".atom", ".rdf", ".rst", ".rest", ".org", ".docbook", ".dbk", ".fb2", ".opml",
     ".bib",
 }
-_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff", ".webp", ".heic", ".heif"}
-_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".mp4", ".mov", ".mkv", ".webm"}
+_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tif", ".tiff", ".webp", ".heic", ".heif",
+                     ".jp2", ".j2k", ".jpx"}
+_AUDIO_EXTENSIONS = {".mp3", ".wav", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".mp4", ".mov", ".mkv", ".webm"}
 
 
 def _normalize_ext(ext: Optional[str]) -> Optional[str]:

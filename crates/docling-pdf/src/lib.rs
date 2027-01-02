@@ -809,10 +809,23 @@ pub fn is_heif(bytes: &[u8]) -> bool {
         )
 }
 
+/// Whether `bytes` is JPEG 2000 (#1693): a JP2 / JPX file (the signature
+/// box `jP\x20\x20` with its `\r\n\x87\n` check bytes) or a bare J2K
+/// codestream (SOC + SIZ markers). By content, like [`is_heif`]: the
+/// `image` crate has no JPEG 2000 decoder, so its format guess would fail.
+pub fn is_jpeg2000(bytes: &[u8]) -> bool {
+    bytes.starts_with(b"\0\0\0\x0cjP  \r\n\x87\n") || bytes.starts_with(b"\xFF\x4F\xFF\x51")
+}
+
 #[cfg(feature = "ml")]
 fn decode_image_with_max_side(bytes: &[u8], max_side: u32) -> Result<image::RgbImage, PdfError> {
     use image::{ImageDecoder, ImageReader};
     use std::io::Cursor;
+
+    if is_jpeg2000(bytes) {
+        return render::jpx::decode_rgb(bytes, max_side, 256 * 1024 * 1024)
+            .map_err(|e| PdfError::Pdfium(format!("image: {e}")));
+    }
 
     if is_heif(bytes) {
         #[cfg(feature = "heif")]
@@ -4776,6 +4789,21 @@ pub fn convert_pages_with_options(
 #[cfg(all(test, feature = "ml"))]
 mod image_limit_tests {
     use super::decode_image_with_max_side;
+
+    /// #1693: a JPEG 2000 input (JP2 file or bare codestream) decodes by its
+    /// content, under the same per-side cap as every image input.
+    #[test]
+    fn jpeg2000_input_decodes_by_content() {
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/data/jpx");
+        for (name, size) in [("rgb_8x6.jp2", (8, 6)), ("gray_12x9.j2k", (12, 9))] {
+            let bytes = std::fs::read(dir.join(name)).unwrap();
+            assert!(super::is_jpeg2000(&bytes), "{name}");
+            let img = decode_image_with_max_side(&bytes, 30_000).expect(name);
+            assert_eq!(img.dimensions(), size, "{name}");
+            assert!(decode_image_with_max_side(&bytes, 4).is_err(), "{name}");
+        }
+        assert!(!super::is_jpeg2000(&png_bytes(2, 2)));
+    }
 
     /// A small valid PNG encoded via the `image` crate (robust vs. a hand-rolled
     /// byte literal).

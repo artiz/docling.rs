@@ -154,6 +154,8 @@ fn image_mimetype(bytes: &[u8]) -> Option<&'static str> {
         [b'R', b'I', b'F', b'F', _, _, _, _, b'W', b'E', b'B', b'P', ..] => Some("image/webp"),
         [b'B', b'M', ..] => Some("image/bmp"),
         [b'I', b'I', 0x2A, 0x00, ..] | [b'M', b'M', 0x00, 0x2A, ..] => Some("image/tiff"),
+        [0, 0, 0, 0x0C, b'j', b'P', b' ', b' ', ..] => Some("image/jp2"),
+        [0xFF, 0x4F, 0xFF, 0x51, ..] => Some("image/j2c"),
         _ => None,
     }
 }

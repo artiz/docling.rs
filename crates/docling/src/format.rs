@@ -445,13 +445,14 @@ impl InputFormat {
             "message/rfc822" | "application/vnd.ms-outlook" => InputFormat::Email,
             "multipart/related" | "message/rfc822-headers" => return None,
             "image/png" | "image/jpeg" | "image/tiff" | "image/bmp" | "image/webp"
-            | "image/gif" | "image/heic" | "image/heif" => InputFormat::Image,
+            | "image/gif" | "image/heic" | "image/heif" | "image/jp2" | "image/jpx"
+            | "image/j2c" | "image/x-jp2" => InputFormat::Image,
             "image/svg+xml" => InputFormat::Svg,
             // Registered and legacy DjVu spellings (#434).
             "image/vnd.djvu" | "image/x-djvu" | "image/x.djvu" => InputFormat::Djvu,
             "audio/mpeg" | "audio/mp3" | "audio/wav" | "audio/x-wav" | "audio/wave"
             | "audio/mp4" | "audio/m4a" | "audio/x-m4a" | "audio/aac" | "audio/ogg"
-            | "audio/flac" => InputFormat::Audio,
+            | "audio/flac" | "audio/opus" => InputFormat::Audio,
             "video/mp4" | "video/quicktime" | "video/x-msvideo" | "video/x-matroska"
             | "video/webm" | "video/mpeg" => InputFormat::Video,
             // Any other `text/*` is text (#671): `text/x-python`,
@@ -614,6 +615,12 @@ const EXTENSIONS: &[(&str, InputFormat)] = {
         ("gif", Image),
         ("heic", Image),
         ("heif", Image),
+        // JPEG 2000 (#1693, a docling.rs extension): the JP2 / JPX file
+        // formats and the bare codestream, decoded by content through the
+        // pure-Rust decoder the PDF renderer reads `JPXDecode` images with.
+        ("jp2", Image),
+        ("j2k", Image),
+        ("jpx", Image),
         ("adoc", Asciidoc),
         ("asciidoc", Asciidoc),
         ("asc", Asciidoc),
@@ -699,6 +706,10 @@ const EXTENSIONS: &[(&str, InputFormat)] = {
         ("m4a", Audio),
         ("aac", Audio),
         ("ogg", Audio),
+        // Ogg Opus under its own extension (#1693): the same route as an
+        // `.ogg` holding Opus — symphonia has no Opus decoder, so it takes
+        // the ffmpeg fallback (`docling_asr::audio`).
+        ("opus", Audio),
         ("flac", Audio),
         // Upstream's FormatToExtensions[VIDEO] (docling v2.114, #3768): the
         // audio track transcribes through the same ASR path. `.mpeg`/`.mpg`
@@ -917,7 +928,7 @@ mod tests {
     fn audio_and_video_extensions_split_like_upstream() {
         // docling v2.114 FormatToExtensions: AUDIO and VIDEO are disjoint
         // (docling.rs adds the MPEG aliases on top, #208).
-        for ext in ["wav", "mp3", "mpga", "m4a", "aac", "ogg", "flac"] {
+        for ext in ["wav", "mp3", "mpga", "m4a", "aac", "ogg", "opus", "flac"] {
             assert_eq!(InputFormat::from_extension(ext), Some(InputFormat::Audio));
         }
         for ext in ["mp4", "avi", "mov", "mkv", "webm", "MKV", "mpeg", "mpg"] {
@@ -932,6 +943,34 @@ mod tests {
         assert_eq!(InputFormat::from_extension("tsv"), Some(InputFormat::Csv));
         assert_eq!(InputFormat::from_extension("gif"), Some(InputFormat::Image));
         assert_eq!(InputFormat::from_extension("xlsb"), Some(InputFormat::Xlsx));
+    }
+
+    /// #1693: JPEG 2000 is an image input, `.opus` an audio one, by
+    /// extension and by media type.
+    #[test]
+    fn jpeg2000_and_opus_route() {
+        for ext in ["jp2", "J2K", "jpx"] {
+            assert_eq!(
+                InputFormat::from_extension(ext),
+                Some(InputFormat::Image),
+                "{ext}"
+            );
+        }
+        assert_eq!(
+            InputFormat::from_extension("opus"),
+            Some(InputFormat::Audio)
+        );
+        for mime in ["image/jp2", "image/jpx", "image/j2c"] {
+            assert_eq!(
+                InputFormat::from_mime(mime),
+                Some(InputFormat::Image),
+                "{mime}"
+            );
+        }
+        assert_eq!(
+            InputFormat::from_mime("audio/opus"),
+            Some(InputFormat::Audio)
+        );
     }
 
     /// #603: the table is the lookup's single source — each extension once,
