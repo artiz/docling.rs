@@ -443,3 +443,5 @@ unblocked. A `fixed` line carrying "… left" from before this header counts as
 #1698 | fixed | claude/issues-1697-1698-pptx-inline-groups (PPTX tree sets inline_whitespace, runs already edge-trimmed; no legacy join space; same diffs; Closes #1698) | 2027-01-02T02:45Z
 #1693 | claimed | claude/issue-1693-bibtex (step 2 after #1701 merged: BibTeX) | 2027-01-02T08:26Z
 #1693 | fixed | claude/issue-1693-bibtex (PARTIAL step 2: BibTeX — bibtex.rs tree-only backend, list item per entry in plain-style order + other fields nested, @string/#/months, LaTeX accents decoded; all surfaces + docs; own fixture + 4 corpus arXiv .bib all entries parsed; 5/691 md+json diffs = the .bib files; instr flat; JPEG 2000, .opus open — commit says Refs #1693; continue when merged) | 2027-01-02T09:23Z
+#1693 | claimed | claude/issue-1693-jp2-opus (step 3 after #1704 merged: JPEG 2000, .opus) | 2027-01-02T11:16Z
+#1705 | claimed | claude/issue-1705-wasm-text-layer-mode | 2027-01-02T11:16Z
