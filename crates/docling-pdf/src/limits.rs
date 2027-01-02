@@ -16,7 +16,7 @@
 //! the input is hostile or broken; the reader then keeps what it has, warns
 //! once, and goes on: degradation, never a failure of the whole document.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use docling_core::warning::Once;
 use std::sync::OnceLock;
 
 use docling_core::env;
@@ -118,29 +118,25 @@ pub(crate) fn is_over_limit<T>(result: &lopdf::Result<T>) -> bool {
     )
 }
 
-fn once(flag: &AtomicBool) -> bool {
-    !flag.swap(true, Ordering::Relaxed)
-}
-
 /// A stream was left unread for its size — said once per process, the limit
 /// being a property of the deployment rather than of one page.
 pub(crate) fn warn_stream() {
-    static SAID: AtomicBool = AtomicBool::new(false);
-    if once(&SAID) {
+    static SAID: Once = Once::new();
+    SAID.call_once(|| {
         eprintln!(
             "docling: warning: a PDF stream decodes to more than the limit and was not read \
              (DOCLING_RS_PDF_MAX_STREAM_MB / DOCLING_RS_PDF_MAX_CONTENT_MB)"
         );
-    }
+    });
 }
 
 /// A page's text was cut off at one of the per-page budgets.
 pub(crate) fn warn_page(what: &str) {
-    static SAID: AtomicBool = AtomicBool::new(false);
-    if once(&SAID) {
+    static SAID: Once = Once::new();
+    SAID.call_once(|| {
         eprintln!(
             "docling: warning: a PDF page exceeds {what}; the rest of its content was not read \
              (DOCLING_RS_PDF_MAX_PAGE_OPS)"
         );
-    }
+    });
 }

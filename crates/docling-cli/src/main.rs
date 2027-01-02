@@ -224,6 +224,14 @@
 //!                      over it; --progress forces the plain `done/total`
 //!                      counts there. A batch logs its `start:` / `ok:` lines
 //!                      as before and shows the bars between them.
+//!   --server auto|start|only|off
+//!                      whether the background server that keeps the models
+//!                      loaded (`docling-rs server start`, `server.rs`) may
+//!                      run this: when one is running and has the same build,
+//!                      variables and model files (the default), starting one
+//!                      if need be, or not without it (an error instead).
+//!                      `DOCLING_RS_SERVER` sets the same. Runs that load no
+//!                      model never ask it (`only` excepted).
 //!   --no-table-former  skip table structure for PDF/image input (docling's
 //!                      `--no-tables`, `do_table_structure=False`). Layout
 //!                      still runs. docling 2.150 emits an empty table;
@@ -486,6 +494,7 @@
 
 mod completions;
 mod doctor;
+mod server;
 
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
@@ -642,7 +651,7 @@ fn output_format_list() -> Vec<&'static str> {
 }
 
 /// One-line synopsis — the `usage:` prefix an argument error prints.
-const USAGE: &str = "usage: docling-rs [OPTIONS] <input-file> | - | URL\n       docling-rs [OPTIONS] --output DIR SOURCE...\n       docling-rs --input GLOB|DIR --output DIR [OPTIONS]\n       docling-rs serve [SERVE OPTIONS]\n       docling-rs mcp [MCP OPTIONS]\n       docling-rs doctor [--json]\n       docling-rs completions bash|zsh|fish|powershell";
+const USAGE: &str = "usage: docling-rs [OPTIONS] <input-file> | - | URL\n       docling-rs [OPTIONS] --output DIR SOURCE...\n       docling-rs --input GLOB|DIR --output DIR [OPTIONS]\n       docling-rs serve [SERVE OPTIONS]\n       docling-rs mcp [MCP OPTIONS]\n       docling-rs doctor [--json]\n       docling-rs completions bash|zsh|fish|powershell\n       docling-rs server start|show|stop";
 
 /// `--help`: the synopsis plus every flag, grouped. Kept in sync with the
 /// module doc comment above, which carries the long-form rationale. `docling-rs
@@ -920,6 +929,12 @@ OTHER
                           ffmpeg, tesseract; what works and how to add the rest
   completions SHELL       print a completion script for bash, zsh, fish or
                           powershell
+  server start|show|stop  a background process that keeps the PDF and image
+                          models loaded: later runs skip the load
+  --server auto|start|only|off
+                          whether this run may use it: when one is running
+                          (default), starting it if need be, or fail without
+                          it; off never
   serve | mcp             the HTTP API (feature `serve`) | the MCP server; each
                           has its own --help
   -h, --help              print this help
@@ -944,7 +959,7 @@ fn main() -> ExitCode {
         // `mcp` (#669) likewise answers its own `--help`.
         let is_subcommand = matches!(
             args.first().map(String::as_str),
-            Some("serve" | "mcp" | "doctor" | "completions")
+            Some("serve" | "mcp" | "doctor" | "completions" | "server")
         );
         if !is_subcommand {
             if args.iter().any(|a| a == "--version" || a == "-V") {
@@ -1015,10 +1030,22 @@ fn main() -> ExitCode {
         match args.next().as_deref() {
             Some("doctor") => return doctor::run(args.collect()),
             Some("completions") => return completions::run(args.collect()),
+            // `docling-rs server start|show|stop`: the background process
+            // that keeps the models loaded between runs.
+            Some("server") => return server::run(args.collect()),
             _ => {}
         }
     }
 
+    convert(std::env::args().skip(1).collect(), false)
+}
+
+/// One conversion command: everything `docling-rs` does without a subcommand,
+/// from its arguments to its exit code. `on_server` is set where the
+/// background server runs it for a client (`server.rs`), with the client's
+/// working directory and standard streams in place — so whatever is printed
+/// or written here is the client's, in both cases.
+fn convert(args: Vec<String>, on_server: bool) -> ExitCode {
     // Every conversion option lands in the shared `ConvertOptions` (#577):
     // the flags below only parse their values; the rejection rules and the
     // mapping onto the converter are the library's, the same the other
@@ -1057,10 +1084,21 @@ fn main() -> ExitCode {
     // carries no usable extension — stdin, a bare URL — is typed.
     let mut hints = SourceHints::default();
     let mut jobs: usize = 1;
-    let mut args = std::env::args().skip(1);
+    // `--server` (or `DOCLING_RS_SERVER`): whether the background server may
+    // run this; the arguments as given are what it would be sent.
+    let mut server_use = None;
+    let command_line = args.clone();
+    let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--strict" => opts.strict = Some(true),
+            "--server" => match server::Use::parse(&args.next().unwrap_or_default()) {
+                Ok(v) => server_use = Some(v),
+                Err(e) => {
+                    eprintln!("error: --server: {e}");
+                    return ExitCode::from(2);
+                }
+            },
             "--fetch-images" => opts.fetch_images = Some(true),
             // #646: the image-source policy; the tier's spelling is checked
             // by `ConvertOptions::validate`.
@@ -1848,6 +1886,33 @@ fn main() -> ExitCode {
         ImageMode::Embedded
     };
 
+    // The background server, when one runs: its models are loaded. Asked now
+    // that the command line is known to be valid and before a source is read
+    // or a byte written, so a run it cannot take simply goes on here.
+    let loads_models = bench_warm.is_none()
+        && vlm.is_none()
+        && !to.iter().all(|t| t == "images")
+        && (opts.redact_pii == Some(true)
+            || (!text_layer_only
+                && inputs
+                    .iter()
+                    .chain(&paths)
+                    .any(|source| may_need_models(source, &hints))));
+    if !on_server {
+        let server_use = match server_use.map_or_else(server::Use::from_env, Ok) {
+            Ok(v) => v,
+            Err(e) => {
+                eprintln!("error: DOCLING_RS_SERVER: {e}");
+                return ExitCode::from(2);
+            }
+        };
+        if let Some(code) = server::convert(server_use, loads_models, &command_line) {
+            return code;
+        }
+    } else if loads_models {
+        server::repeat_warnings(&opts);
+    }
+
     // `--output-file PATH` (#611, docling's flag): exactly one input
     // document in exactly one format, written to that path; `--output` is
     // ignored, as in docling.
@@ -2000,6 +2065,7 @@ fn main() -> ExitCode {
         let converter = match DocumentConverter::from_options(&opts) {
             Ok(c) => c
                 .archive_limits(docling::ArchiveLimits::from_env())
+                .warm_pipeline(&server::pipeline(&opts))
                 .show_progress(progress.unwrap_or_else(progress_beside_stdout)),
             Err(e) => {
                 eprintln!("error: {}", e.cli_message());
@@ -2134,7 +2200,9 @@ fn main() -> ExitCode {
     let converter = match DocumentConverter::from_options(&opts) {
         // `--progress` (#783): the built-in stderr printer, on by default
         // on a terminal — unless the document is printed to it too.
-        Ok(c) => c.show_progress(progress.unwrap_or_else(progress_beside_stdout)),
+        Ok(c) => c
+            .warm_pipeline(&server::pipeline(&opts))
+            .show_progress(progress.unwrap_or_else(progress_beside_stdout)),
         Err(e) => {
             eprintln!("error: {}", e.cli_message());
             return ExitCode::from(2);
@@ -2573,6 +2641,24 @@ fn parse_input_format(value: &str) -> Option<InputFormat> {
             .filter_map(|ext| InputFormat::from_extension(ext))
             .find(|f| f.as_str().eq_ignore_ascii_case(v))
     })
+}
+
+/// Whether converting `source` may load the page models, which is what the
+/// background server saves: a PDF, an image, a scan in another container, and
+/// whatever cannot be told from its name — a directory, a glob, an archive, a
+/// URL, stdin. An office document or a web page converts in less time than
+/// the question takes.
+fn may_need_models(source: &str, hints: &SourceHints) -> bool {
+    let format = hints.format.or_else(|| {
+        let extension = Path::new(source).extension()?.to_str()?;
+        InputFormat::from_extension(&extension.to_ascii_lowercase())
+    });
+    match format {
+        Some(InputFormat::Pdf | InputFormat::Image | InputFormat::Svg) => true,
+        Some(InputFormat::MetsGbs | InputFormat::Djvu) => true,
+        Some(_) => Path::new(source).is_dir(),
+        None => true,
+    }
 }
 
 /// A positional source that is not a path (#668): `-` (stdin), an http(s)
@@ -3060,14 +3146,18 @@ fn batch_out_path(file: &Path, base: &Path, output: &Path, to: &str) -> std::pat
     output.join(rel).with_extension(ext)
 }
 
-/// Mirror of the single-file converter construction for batch workers.
+/// Mirror of the single-file converter construction for batch workers, all on
+/// the one `pipeline`: the models load once and every PDF and image reuses
+/// them.
 fn batch_converter(
     cfg: &BatchCfg,
+    pipeline: &docling::WarmPipeline,
     progress: Option<docling::ProgressCallback>,
 ) -> DocumentConverter {
     let converter = DocumentConverter::from_options(&cfg.opts)
         .expect("options validated before the batch")
-        .archive_limits(docling::ArchiveLimits::from_env());
+        .archive_limits(docling::ArchiveLimits::from_env())
+        .warm_pipeline(pipeline);
     match progress {
         Some(callback) => converter.progress_callback(callback),
         None => converter,
@@ -3087,56 +3177,6 @@ fn batch_printer(cfg: &BatchCfg, total_documents: usize) -> Option<docling::Prog
         )
         .callback()
     })
-}
-
-/// The lazily-built warm PDF/image pipeline shared by every batch worker —
-/// models load once and every subsequent PDF/image reuses the sessions, the
-/// way docling-serve's warm pipeline does. Flags are frozen for the run, so
-/// unlike serve there is nothing to rebuild per file.
-fn batch_pipeline<'a>(
-    slot: &'a mut Option<Pipeline>,
-    cfg: &BatchCfg,
-) -> Result<&'a mut Pipeline, String> {
-    if slot.is_none() {
-        // The typed readers of the validated option set (#577) — the same
-        // values `DocumentConverter::from_options` applies on the
-        // declarative path, here on the warm pipeline.
-        let o = &cfg.opts;
-        let err = |e: docling::OptionsError| e.cli_message();
-        // What a pipeline is built with is the library's reading of the
-        // options (`PipelineSwitches`, #1565) — the server listed these
-        // itself and missed two.
-        let mut p: Pipeline = o
-            .pipeline_switches()
-            .build()
-            .map_err(|e| e.to_string())?
-            .text_layer_auto(o.text_layer_only == Some(docling::TextLayerOnly::Auto))
-            .force_full_page_ocr(o.force_full_page_ocr.unwrap_or(false))
-            .force_ocr_pages(o.force_ocr_pages().map_err(err)?)
-            .replace_broken_text_layer(o.replace_broken_text_layer.unwrap_or(false))
-            .picture_ocr(o.do_picture_ocr.unwrap_or(false))
-            .heading_hierarchy(docling::HeadingHierarchyOptions::enabled(
-                o.heading_hierarchy.unwrap_or(false),
-            ))
-            .script_positions(o.script_positions.unwrap_or(false))
-            .ocr_mode(o.ocr_mode().map_err(err)?)
-            .ocr_engine(o.ocr_engine().map_err(err)?)
-            .tesseract_lang(o.tesseract_lang().map_err(err)?)
-            .ocr_scale(o.ocr_scale)
-            .word_gap(o.pdf_word_gap().map_err(err)?)
-            .keep_typography(o.pdf_keep_typography)
-            .images_scale(o.images_scale)
-            .generate_page_images(o.page_images.unwrap_or(false))
-            .use_embedded_picture_images(o.use_embedded_picture_images.unwrap_or(false))
-            .document_timeout(o.document_timeout().map_err(err)?);
-        p.set_pages(cfg.pages);
-        p.set_ocr_lang(o.ocr_lang().map_err(err)?);
-        p.set_ocr_textline_orientation(o.ocr_textline_orientation);
-        // Progress (#783) is per document: `batch_convert_one` installs each
-        // document's reporter as the hook (the pre-#783 dot progress is gone).
-        *slot = Some(p);
-    }
-    Ok(slot.as_mut().expect("just filled"))
 }
 
 /// `--to images` (#243): rasterize a PDF to per-page PNGs,
@@ -3168,7 +3208,7 @@ fn batch_convert_one(
     output: &Path,
     cfg: &BatchCfg,
     converter: &DocumentConverter,
-    pipe: &std::sync::Mutex<Option<Pipeline>>,
+    pdf_turn: &std::sync::Mutex<()>,
     archives: &mut ArchiveCache,
     document_index: usize,
 ) -> Result<BatchOutcome, String> {
@@ -3248,12 +3288,12 @@ fn batch_convert_one(
             .file_stem()
             .map(|s| s.to_string_lossy().into_owned())
             .unwrap_or_else(|| "document".into());
-        // The shared pipeline mutex serializes PDF work in this process
+        // This mutex serializes PDF work in this process
         // (pdfium, when the `pdfium` feature renders with it, is not
         // thread-safe), held here even though no models run — a render must
         // not race a concurrent PDF conversion.
         let pages_written = {
-            let _pdf_owner = pipe.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+            let _pdf_owner = pdf_turn.lock().unwrap_or_else(|p| p.into_inner());
             let password = cfg.opts.password.as_deref();
             write_page_images(&source.bytes, password, cfg.pages, cfg.scale, &dir, &stem)?
         };
@@ -3297,17 +3337,13 @@ fn batch_convert_one(
         // One warm pipeline for the whole run: workers serialize on it (its
         // internal page workers already use the machine), declarative files
         // keep converting in parallel around it.
-        let mut guard = pipe.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-        let p = batch_pipeline(&mut guard, cfg)?;
+        let _pdf_owner = pdf_turn.lock().unwrap_or_else(|p| p.into_inner());
         // The document's progress events (#783) on the batch's own warm
         // pipeline: this document's reporter is the pipeline's hook for the
         // conversion, as `DocumentConverter::convert` would install it.
         let reporter = std::sync::Arc::new(converter.reporter(document_index, &source.name, None));
         reporter.document_started();
-        p.set_progress(reporter.page_hook());
-        // What an earlier document that failed half-way left (#1210).
-        let _ = p.take_ocr_status();
-        let converted = match source.format {
+        let converted = converter.with_pdf_pipeline(&reporter, |p| match source.format {
             InputFormat::Pdf => p
                 .convert_outcome(&source.bytes, cfg.opts.password.as_deref(), &source.name)
                 .map(|c| {
@@ -3321,10 +3357,9 @@ fn batch_convert_one(
                     c.document
                 }),
             _ => p.convert_image(&source.bytes, &source.name),
-        };
-        p.set_progress(None);
-        ocr_status = p.take_ocr_status();
-        match converted {
+        });
+        ocr_status = reporter.take_ocr_status();
+        match converted.and_then(|converted| converted) {
             Ok(mut document) => {
                 // What the pipeline ran into (#1431: a TableFormer that
                 // failed to load) makes the file partial, as under `convert`.
@@ -3622,19 +3657,27 @@ fn write_output_file(
     }
     let scratch = dir.join(format!(".docling-rs-{}.tmp", std::process::id()));
     let _ = std::fs::remove_dir_all(&scratch);
-    let converter = batch_converter(cfg, batch_printer(cfg, 1));
-    let pipe = std::sync::Mutex::new(None);
+    let converter = batch_converter(cfg, &server::pipeline(&cfg.opts), batch_printer(cfg, 1));
+    let pdf_turn = std::sync::Mutex::new(());
     let mut archives = ArchiveCache::default();
-    let result = batch_convert_one(&item, &scratch, cfg, &converter, &pipe, &mut archives, 1)
-        .and_then(|outcome| {
-            let written = outcome
-                .written
-                .first()
-                .cloned()
-                .ok_or_else(|| "the conversion wrote no output".to_string())?;
-            place_output(&written, target, dir)?;
-            Ok(outcome)
-        });
+    let result = batch_convert_one(
+        &item,
+        &scratch,
+        cfg,
+        &converter,
+        &pdf_turn,
+        &mut archives,
+        1,
+    )
+    .and_then(|outcome| {
+        let written = outcome
+            .written
+            .first()
+            .cloned()
+            .ok_or_else(|| "the conversion wrote no output".to_string())?;
+        place_output(&written, target, dir)?;
+        Ok(outcome)
+    });
     let _ = std::fs::remove_dir_all(&scratch);
     match result {
         Ok(outcome) => {
@@ -3709,7 +3752,8 @@ fn run_batch(
     // — the first such error aborts the rest of the batch instead of
     // repeating itself per file.
     let abort = AtomicBool::new(false);
-    let pipe: std::sync::Mutex<Option<Pipeline>> = std::sync::Mutex::new(None);
+    let pdf_turn = std::sync::Mutex::new(());
+    let pipeline = server::pipeline(&cfg.opts);
     let workers = jobs.min(files.len()).max(1);
     let printer = batch_printer(cfg, files.len());
     std::thread::scope(|scope| {
@@ -3717,7 +3761,7 @@ fn run_batch(
             scope.spawn(|| {
                 // Converter construction is cheap configuration; one per
                 // worker keeps the loop borrow-free.
-                let converter = batch_converter(cfg, printer.clone());
+                let converter = batch_converter(cfg, &pipeline, printer.clone());
                 // Archives this worker has opened, kept for their next entry.
                 let mut archives = ArchiveCache::default();
                 loop {
@@ -3743,7 +3787,7 @@ fn run_batch(
                             output,
                             cfg,
                             &converter,
-                            &pipe,
+                            &pdf_turn,
                             &mut archives,
                             i + 1,
                         )
@@ -4212,7 +4256,7 @@ fn bench_warm_conversion(
     let mut pipeline = Pipeline::new()
         .map_err(|e| e.to_string())?
         .no_table_former(no_table_former)
-        // docling-pdf's pre-2.0 names (see `batch_pipeline`).
+        // docling-pdf's pre-2.0 names (see `PipelineSwitches::build`).
         .no_ocr(text_layer_only.is_text_only())
         .text_structure(text_layer_only == docling::TextLayerOnly::Structured)
         .text_layer_auto(text_layer_only == docling::TextLayerOnly::Auto)

@@ -1477,7 +1477,7 @@ impl Worker {
                 Ok(model) => self.ocr = OcrSlot::Ready(model),
                 Err(e) if required => return Err(PdfError::Ocr(e)),
                 Err(e) => {
-                    static WARNED: std::sync::Once = std::sync::Once::new();
+                    static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
                     let hint = match self.ocr_engine {
                         ocr::OcrEngine::PpOcr => {
                             "install the models with scripts/install/download_dependencies.sh, \

@@ -473,7 +473,7 @@ impl OcrModel {
             self.cls = match crate::ocr_cls::TextlineCls::load() {
                 Ok(m) => ClsSlot::Ready(m),
                 Err(e) => {
-                    static WARNED: std::sync::Once = std::sync::Once::new();
+                    static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
                     WARNED.call_once(|| {
                         eprintln!(
                             "warning: {e}; text lines are cropped and turned upright but not \

@@ -168,6 +168,10 @@ table below, hence the ±0.1 s vs its 11.5 s).
 | `--text-layer-only` | 17 ms | process start-up and text parsing; flat lines |
 | `--text-layer-only=structured` | 17 ms | the same, plus headings, lists, paragraphs and simple tables by rule (under 1 ms a page) |
 
+Of the first row about 0.2 s is loading the models, which `docling-rs server
+start` leaves to one background process
+([numbers](../crates/docling-cli/README.md#models-loaded-between-runs--docling-rs-server)).
+
 A tool that answers in the last two rows' time reads the text layer and runs
 no layout model. `structured` is the like-for-like mode: what it reads and
 how well is in [`MIGRATION.md`](./MIGRATION.md#structured-text-layer).

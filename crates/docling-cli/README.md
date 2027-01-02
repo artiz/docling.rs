@@ -33,6 +33,7 @@ docling-rs --fail-on-empty-pages scan.pdf > s.md  # exit 1 when a page produced 
 docling-rs --help                                # every flag; --version lists the compiled-in features
 docling-rs --list-input-formats                  # what this build converts, one per line
 docling-rs doctor                                # which models are installed, where they are looked for, what works
+docling-rs server start                          # keep the models loaded: later runs skip the load
 ```
 
 Every option — OCR engine and language, page ranges, image handling,
@@ -66,6 +67,69 @@ docling-rs doctor --json | jq -r '.models[] | select(.found | not) | .name'
 It asks the same functions the pipeline picks its files with, so a path it
 reports is the one a conversion opens. It checks that a file is there and not
 empty, not that the model loads.
+
+## Models loaded between runs — `docling-rs server`
+
+Every `docling-rs report.pdf` loads the layout, table and OCR models before it
+reads the first page. `docling-rs server start` leaves them loaded in a
+background process, and every later run of the command that needs them is done
+there — nothing else about the run changes:
+
+```bash
+docling-rs server start          # waits until the models are loaded; --idle-timeout SECS (1 hour; 0 = never), --lazy, --foreground
+docling-rs report.pdf > report.md
+docling-rs server show           # state, conversions, memory, whether runs from here use it (exit 1: not running); --json
+docling-rs server stop           # once a conversion in progress is done
+```
+
+`--server` — or `DOCLING_RS_SERVER` for every run — says whether a run may use
+it:
+
+| Value | |
+|---|---|
+| `auto` (default) | a running server; without one, the run converts by itself |
+| `start` | start one first when none runs |
+| `only` | the server or an error |
+| `off` | never |
+
+What it saves is the load, not the conversion, so it shows on short documents.
+Medians of five runs, 4 vCPU, INT8 layout, no GPU:
+
+| | by itself | on the server |
+|---|---:|---:|
+| one page with a table (`2305.03393v1-pg9.pdf`) | 1.08 s | 0.88 s |
+| the same, `--no-table-former` | 0.46 s | 0.27 s |
+| a scanned page (`ocr_test.pdf`) | 1.06 s | 0.84 s |
+| four pages (`normal_4pages.pdf`) | 1.57 s | 1.33 s |
+| nine pages (`2206.01062.pdf`) | 5.8 s | 6.0 s |
+
+For many documents at once `--output DIR` is the better tool: one process, one
+load.
+
+- **The output is the same**, to the byte and to the exit code: the command
+  hands the server its arguments, its directory and its stdin, stdout and
+  stderr, and the server runs the code the command would have run. Relative
+  paths, pipes, the progress bar and the umask are the caller's.
+- **Only a run with the same setup**: the same `docling-rs` binary, the same
+  `DOCLING_*`, `ORT_*`, `CUDA_*` and proxy variables, the same model files as
+  seen from the working directory. Otherwise the run converts by itself and a
+  note on stderr says what differs; `server start` again replaces the server.
+- **One run at a time.** A run that finds it busy converts by itself.
+- **What is warm is the PDF and image pipeline**, with the model switches of
+  the last run: one with others (`--no-table-former`, `--enrich-formula`, …)
+  loads its models once and leaves those. Speech models are loaded per run, so
+  audio and video do not use the server; nor do office documents, web pages,
+  `--text-layer-only` and `--pipeline vlm`, which load no model.
+- Ctrl-C ends the run as always; the server drops it by starting over, and is
+  back in about a second.
+- It takes 0.4–0.6 GB while it waits (as `serve`, it runs without ONNX
+  Runtime's arena; `DOCLING_RS_NO_ARENA=0` at `start` *and* for the runs keeps
+  it: 0.1 s faster a run, up to 2 GB).
+- The socket and the log are in `$XDG_RUNTIME_DIR/docling-rs/`, else
+  `/tmp/docling-rs-<uid>/`, a directory only you can enter.
+
+Linux and macOS. On Windows, and for other programs and machines, the HTTP API
+([`docling-rs serve`](#http-server)) keeps the models loaded.
 
 ## Shell completions
 

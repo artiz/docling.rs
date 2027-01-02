@@ -132,7 +132,7 @@ pub fn choice() -> Choice {
             "pdfium" => Choice::Pdfium,
             #[cfg(not(feature = "pdfium"))]
             "pdfium" => {
-                static WARNED: std::sync::Once = std::sync::Once::new();
+                static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
                 WARNED.call_once(|| {
                     eprintln!(
                         "docling-pdf: DOCLING_RS_RENDERER=pdfium but pdfium support is not compiled in \

@@ -109,6 +109,7 @@ docling-rs report.pdf --to json                 # docling JSON; also html, text,
 docling-rs --input ./docs --output ./out        # a directory tree; --jobs N in parallel
 docling-rs https://example.com/paper.pdf        # URLs, data: URIs and stdin (`-`) too
 docling-rs https://www.youtube.com/watch?v=ID   # a YouTube video: title, description, caption transcript (--to vtt keeps the timing)
+docling-rs server start                         # keep the models loaded: later runs skip the load (Linux, macOS)
 docling-rs --help                               # every flag: OCR, page ranges, images, enrichment, redaction …
 ```
 

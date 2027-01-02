@@ -14,6 +14,7 @@
 //! conversion belongs on the result (`ConversionResult::errors`,
 //! [`crate::Notice`]) — the warning is the line a person reads.
 
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, RwLock};
 
 /// Where [`warn`] sends a line: the formatted message, without a trailing
@@ -61,10 +62,52 @@ macro_rules! warning {
     };
 }
 
+/// The command being served, counted from 1: what [`Once`] means by "once".
+static COMMAND: AtomicU64 = AtomicU64::new(1);
+
+/// Start a new command: every [`Once`] may speak again. For a process that
+/// runs one command after another for different callers — `docling-rs server`
+/// — where a line said "once per process" would reach the first caller alone
+/// and the second would lose text without a word.
+pub fn next_command() {
+    COMMAND.fetch_add(1, Ordering::Relaxed);
+}
+
+/// [`std::sync::Once`] for a warning: said once per process, or once per
+/// command in a process that serves several ([`next_command`]).
+#[derive(Debug, Default)]
+pub struct Once(AtomicU64);
+
+impl Once {
+    pub const fn new() -> Self {
+        Self(AtomicU64::new(0))
+    }
+
+    /// Run `say` unless it ran already for this command.
+    pub fn call_once(&self, say: impl FnOnce()) {
+        let command = COMMAND.load(Ordering::Relaxed);
+        if self.0.swap(command, Ordering::Relaxed) != command {
+            say();
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::sync::Mutex;
+
+    #[test]
+    fn a_warning_is_said_once_per_command() {
+        static ONCE: Once = Once::new();
+        let mut said = 0;
+        ONCE.call_once(|| said += 1);
+        ONCE.call_once(|| said += 1);
+        assert_eq!(said, 1);
+        next_command();
+        ONCE.call_once(|| said += 1);
+        assert_eq!(said, 2);
+    }
 
     #[test]
     fn an_installed_sink_receives_the_formatted_line() {

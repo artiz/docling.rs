@@ -611,6 +611,22 @@ impl WarmPipeline {
         Self::default()
     }
 
+    /// Load the models of a pipeline with `switches` now — the page workers'
+    /// too ([`docling_pdf::Pipeline::warm_up_all`]) — instead of on the first
+    /// conversion that needs them.
+    pub fn warm_up(&self, switches: PipelineSwitches) -> Result<(), docling_pdf::PdfError> {
+        let mut slot = self.lease(switches)?;
+        slot.as_mut().expect("filled by the lease").1.warm_up_all()
+    }
+
+    /// Whether the loaded pipeline is the one `switches` ask for, so that a
+    /// conversion with them loads nothing.
+    #[doc(hidden)]
+    pub fn is_loaded_with(&self, switches: PipelineSwitches) -> bool {
+        let slot = self.slot.lock().unwrap_or_else(|p| p.into_inner());
+        slot.as_ref().is_some_and(|(built, _)| *built == switches)
+    }
+
     /// The pipeline for a conversion with `switches`, rebuilt when the
     /// loaded one was built with others.
     fn lease(
@@ -1068,6 +1084,24 @@ impl DocumentConverter {
             });
         }
         Ok(p)
+    }
+
+    /// Run `convert` on this converter's pipeline, set up as
+    /// [`convert`](Self::convert) sets it up for a PDF: the CLI batch, which
+    /// drives the pipeline itself to tell a timed-out document's pages from
+    /// the rest. It used to build and configure a pipeline of its own, a
+    /// second list of every setting and a second set of models beside a
+    /// [`warm_pipeline`](Self::warm_pipeline). What the OCR met is on
+    /// `reporter` afterwards ([`ProgressReporter::take_ocr_status`]).
+    #[cfg(feature = "pdf")]
+    #[doc(hidden)]
+    pub fn with_pdf_pipeline<R>(
+        &self,
+        reporter: &std::sync::Arc<ProgressReporter>,
+        convert: impl FnOnce(&mut docling_pdf::Pipeline) -> R,
+    ) -> Result<R, docling_pdf::PdfError> {
+        let mut pipeline = self.pdf_pipeline(reporter, PdfRoute::Buffered)?;
+        Ok(convert(&mut pipeline))
     }
 
     /// The picture and page image settings ([`Self::images_scale`],
@@ -2430,7 +2464,7 @@ impl DocumentConverter {
     /// when OCR is disabled or the recognizer cannot load.
     #[cfg(feature = "pdf")]
     fn picture_reader(&self) -> Option<PictureReader> {
-        static WARNED: std::sync::Once = std::sync::Once::new();
+        static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
         if self.no_ocr || self.text_layer_only.is_text_only() {
             WARNED.call_once(|| {
                 docling_core::warning!(
@@ -2478,7 +2512,7 @@ impl DocumentConverter {
     /// the pictures keep no text.
     #[cfg(not(feature = "pdf"))]
     fn picture_reader(&self) -> Option<PictureReader> {
-        static WARNED: std::sync::Once = std::sync::Once::new();
+        static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
         WARNED.call_once(|| {
             docling_core::warning!(
                 "warning: picture OCR requested, but this build has no OCR engine (rebuild \

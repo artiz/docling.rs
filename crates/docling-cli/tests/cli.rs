@@ -2077,6 +2077,10 @@ fn the_values_help_lists_are_accepted() {
             if value.chars().any(|c| c.is_ascii_uppercase()) {
                 continue;
             }
+            // An error without a server; `tests/server.rs` has one.
+            if (flag.as_str(), value) == ("--server", "only") {
+                continue;
+            }
             let out = bare(&dir, &[&flag, value, "a.md"]).output().unwrap();
             let stderr = String::from_utf8_lossy(&out.stderr);
             assert!(out.status.success(), "{flag} {value}: {stderr}");

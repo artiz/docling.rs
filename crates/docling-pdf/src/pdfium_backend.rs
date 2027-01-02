@@ -956,7 +956,7 @@ fn bind_or_skip(meta_ok: bool) -> Result<Option<native::Lib>, PdfError> {
         Err(e) if meta_ok => {
             // The library was asked for by name and is not there: say so
             // once, then degrade — the Rust renderer draws every page.
-            static WARNED: std::sync::Once = std::sync::Once::new();
+            static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
             WARNED.call_once(|| {
                 eprintln!(
                     "docling-pdf: DOCLING_RS_RENDERER=pdfium but the pdfium library could not be \

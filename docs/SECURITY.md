@@ -448,6 +448,26 @@ the container image.
   stdout (diagnostics go to stderr), and child processes (ffmpeg, Tesseract)
   run with captured output.
 
+### `docling-rs server` (the command line tool's background process)
+
+It runs command lines its user sends it, with that user's rights — the same
+ones the user's shell has. So the question is who can reach it:
+
+- **The socket is in a directory only its user can enter** (mode 0700, in
+  `$XDG_RUNTIME_DIR`, else `/tmp/docling-rs-<uid>`). The server refuses to
+  start, and a run refuses to connect, when the directory belongs to someone
+  else or is open to others: in `/tmp` anyone could have made one of that name
+  first and collected the files of whoever connected. There is no network
+  port.
+- **A run's variables never leave the two processes.** They are compared to
+  decide whether the server may take it; what is shown names the variable, not
+  its value.
+- It is not a sandbox boundary: a process confined to fewer files that can
+  still reach the socket as the same user could have the server read more for
+  it. Keep the directory out of such a sandbox, or do not start the server.
+- Nothing starts it but `docling-rs server start` and `--server start`, and it
+  stops after an hour without a run.
+
 ### `docling-rag` (retrieval API)
 
 Fail-closed API-key auth (`X-Api-Key` / `Bearer` / `?api_key=` for browser

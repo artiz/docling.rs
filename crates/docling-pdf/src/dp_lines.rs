@@ -1493,7 +1493,7 @@ impl WordGap {
             return WordGap::default();
         };
         WordGap::parse(&v).unwrap_or_else(|e| {
-            static WARNED: std::sync::Once = std::sync::Once::new();
+            static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
             WARNED.call_once(|| {
                 eprintln!("docling-pdf: DOCLING_RS_PDF_WORD_GAP: {e}; using adaptive")
             });

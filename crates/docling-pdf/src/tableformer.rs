@@ -1316,7 +1316,7 @@ pub fn last_load_error() -> Option<String> {
 /// (#1431) — they used to be dropped without a word, the tables quietly
 /// taking the geometric fallback.
 fn warn_load_failed_once(reason: &str) {
-    static WARNED: std::sync::Once = std::sync::Once::new();
+    static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
     WARNED.call_once(|| {
         eprintln!(
             "docling.rs: warning: TableFormer models were found but failed to load ({reason}); \
@@ -1333,7 +1333,7 @@ fn warn_load_failed_once(reason: &str) {
 /// (an embedding app, a binding invoked from a different working directory, …),
 /// and previously failed with no signal at all.
 fn warn_missing_once(enc: &str, dec: &str, bbx: &str) {
-    static WARNED: std::sync::Once = std::sync::Once::new();
+    static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
     WARNED.call_once(|| {
         eprintln!(
             "docling.rs: TableFormer models not found (checked {enc}, {dec}, {bbx}); \

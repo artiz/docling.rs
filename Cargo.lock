@@ -1725,6 +1725,7 @@ dependencies = [
  "docling-serve",
  "glob",
  "rmcp",
+ "rustix",
  "schemars",
  "serde",
  "serde_json",

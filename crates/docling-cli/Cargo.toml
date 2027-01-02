@@ -21,6 +21,13 @@ path = "src/lib.rs"
 name = "docling-rs"
 path = "src/main.rs"
 
+# `docling-rs server` (`server.rs`): the client hands the background server its
+# own stdin, stdout and stderr over the Unix socket (`SCM_RIGHTS`). Up here and
+# not at the end: a release edits the last line of `[dependencies]`, and every
+# one conflicted with a branch that adds a line under it.
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1", features = ["fs", "net", "param", "process", "stdio"] }
+
 [features]
 # Tokenization-aware chunking is on by default so `--to chunks` emits the
 # hybrid records out of the box once download_dependencies.sh has fetched

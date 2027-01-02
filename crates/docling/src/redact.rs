@@ -29,20 +29,26 @@ pub(crate) fn detector(opts: &RedactionOptions) -> Result<CompositeDetector, Con
 #[cfg(feature = "ner")]
 fn ner_detector() -> Option<SharedNer> {
     use std::sync::{Arc, OnceLock};
-    static SLOT: OnceLock<Option<Arc<docling_pdf::ner::NerDetector>>> = OnceLock::new();
-    SLOT.get_or_init(|| match docling_pdf::ner::NerDetector::load() {
-        Ok(d) => Some(Arc::new(d)),
+    static SLOT: OnceLock<Result<Arc<docling_pdf::ner::NerDetector>, String>> = OnceLock::new();
+    static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
+    let loaded = SLOT.get_or_init(|| {
+        docling_pdf::ner::NerDetector::load()
+            .map(Arc::new)
+            .map_err(|e| e.to_string())
+    });
+    match loaded {
+        Ok(d) => Some(SharedNer(Arc::clone(d))),
         Err(e) => {
-            eprintln!(
-                "warning: NER model unavailable ({e}); redacting by pattern only — names, \
+            WARNED.call_once(|| {
+                eprintln!(
+                    "warning: NER model unavailable ({e}); redacting by pattern only — names, \
                  organizations and locations stay. Put dslim/bert-base-NER's ONNX export under \
                  .models/ner/ (model.onnx, tokenizer.json, config.json) or set DOCLING_RS_NER_DIR"
-            );
+                );
+            });
             None
         }
-    })
-    .clone()
-    .map(SharedNer)
+    }
 }
 
 #[cfg(feature = "ner")]
@@ -59,7 +65,7 @@ impl PiiDetector for SharedNer {
 /// pattern kinds only.
 #[cfg(not(feature = "ner"))]
 fn ner_detector() -> Option<NoNer> {
-    static WARNED: std::sync::Once = std::sync::Once::new();
+    static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
     WARNED.call_once(|| {
         eprintln!(
             "warning: this build has no NER detector (rebuild with the `ner` feature); \
@@ -141,7 +147,7 @@ pub(crate) fn box_out_images(
 }
 
 pub(crate) fn warn_box_out_unavailable(why: &str) {
-    static WARNED: std::sync::Once = std::sync::Once::new();
+    static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
     WARNED.call_once(|| {
         eprintln!(
             "warning: redact_images=box_out needs the OCR models ({why}); dropping the images instead"

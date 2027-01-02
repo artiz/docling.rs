@@ -262,9 +262,8 @@ impl LayoutModel {
                 // only for batch > 1 — remember and recover per page. Warn once
                 // per process, not per worker: every worker owns a LayoutModel
                 // over the same graph file, so repeats carry no information.
-                static WARNED: std::sync::atomic::AtomicBool =
-                    std::sync::atomic::AtomicBool::new(false);
-                if !WARNED.swap(true, std::sync::atomic::Ordering::Relaxed) {
+                static WARNED: docling_core::warning::Once = docling_core::warning::Once::new();
+                WARNED.call_once(|| {
                     eprintln!(
                         "docling-pdf: layout model rejected a {}-page batch ({e}); \
                          falling back to per-page inference (same output, lower \
@@ -272,7 +271,7 @@ impl LayoutModel {
                          for batched layout, or set DOCLING_RS_PDF_LAYOUT_BATCH=1",
                         pages.len()
                     );
-                }
+                });
                 self.batch_unsupported = true;
                 self.predict_singly(pages)
             }

@@ -113,6 +113,12 @@ fn commands() -> Vec<Command> {
         words: Vec::new(),
     });
     commands.push(Command {
+        name: "server",
+        about: "keep the models loaded between runs",
+        flags: help_flags(crate::server::HELP),
+        words: ["start", "show", "stop"].map(String::from).to_vec(),
+    });
+    commands.push(Command {
         name: "completions",
         about: "print a shell completion script",
         flags: Vec::new(),
